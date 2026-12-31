@@ -1,0 +1,18 @@
+# Cloudflare Pages configuration, only for sign-in and sync. Put the ids of your own D1 databases here (README.md).
+name = "yarn-dye"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yarn-dye"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+# Photo backup: its own database, so photos do not use the 500 MB (free plan) of the sync database.
+[[d1_databases]]
+binding = "PHOTOS"
+database_name = "yarn-dye-photos"
+database_id = "00000000-0000-0000-0000-000000000002"
+migrations_dir = "migrations-photos"

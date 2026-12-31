@@ -1,0 +1,87 @@
+/* Press feedback, drags, swipes, the sampler ring and the loading skeletons (FEEL.md). */
+/* ---------- Motion and direct manipulation ---------- */
+/* Press feedback on everything tappable, in the next frame: scale only (transform). */
+.chip, .move-row, .yp-drop, .finder .tool, .finder .card-btn, .toast button, .step-btn, .skein-card, .bin-card, .nav a { transition: transform var(--dur-press) var(--ease-out); }
+.chip:active, button.move-row:active, .finder .tool:active, .finder .card-btn:active, .toast button:active, .step-btn:active, .nav a:active { transform: scale(var(--press-sm)); }
+.skein-card:active, .bin-card:active { transform: scale(var(--press-lg)); }
+.btn, .btn:active { transition: transform var(--dur-press) var(--ease-out); }
+
+/* Long lists skip layout and paint for rows far off screen. */
+.card-cell { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.card-cell { contain-intrinsic-size: auto 220px; }
+.more-sentinel { height: 1px; grid-column: 1 / -1; }
+
+/* Journal cards: lift onto a bin. */
+.card-cell { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.card-cell > .skein-card { flex: 1; }
+.skein-card, .bin-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+.skein-card.lifting { opacity: 0.3; transform: scale(0.96); }
+/* The lift shadow sits on a pseudo-element and fades by opacity (FEEL.md C6: only transform and opacity animate). */
+.drag-ghost { position: fixed; z-index: 40; margin: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out); will-change: transform; }
+.drag-ghost::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift-shadow); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out); }
+.drag-ghost.up::after { opacity: 1; }
+.drag-ghost > * { transition: transform var(--dur-spring) var(--spring); }
+.drag-ghost.up > * { transform: scale(1.05) rotate(-2deg); }
+.drag-ghost.dropping { transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out); opacity: 0; }
+.drag-ghost.returning { transition: transform var(--dur-spring) var(--spring); }
+.dragging-card, .dragging-card * { cursor: grabbing; }
+/* A press never bounces (FEEL.md C1); growing as a drop target may. The color changes in one frame (N3). */
+.bin-card.drop-target { transition: transform var(--dur-spring) var(--spring); transform: scale(1.06); background: var(--paper); outline: 3px solid var(--ink); outline-offset: 2px; }
+.bin-card.got-drop { animation: got-drop var(--dur-spring) var(--spring); }
+@keyframes got-drop { 40% { transform: scale(1.1); } }
+/* Corner bin button on a journal card when bins exist: 44 px target, a smaller round face. */
+.card-move { position: absolute; top: 0; right: 0; width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: var(--ink); z-index: 1; }
+.card-move::before { content: ''; position: absolute; inset: var(--s1); border-radius: var(--r-pill); background: var(--paper); border: var(--stroke) solid var(--ink); z-index: -1; }
+.card-move svg { width: var(--s5); height: var(--s5); }
+.bin-new { align-items: center; justify-content: center; border: 0; font: inherit; color: var(--ink-2); min-height: var(--tap); cursor: pointer; }
+.bin-first { margin: 0; }
+.focus-show { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
+.focus-show:focus-visible { clip: auto; width: auto; height: auto; overflow: visible; white-space: normal; left: var(--s2); right: var(--s2); bottom: var(--s2); min-height: var(--tap); padding: 0 var(--s3); border-radius: var(--r-md); background: var(--ink); color: var(--paper); font-weight: 800; font-size: var(--t-sm); z-index: 2; }
+.clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; min-width: 0; line-height: 1.05; }
+
+/* New bin row in the move sheet: the row is the field. */
+.new-bin-row { padding-top: 0; padding-bottom: 0; background: var(--card); border: var(--stroke) dashed var(--ink-2); }
+.new-bin-row .plus { font-family: var(--font-hand); font-size: var(--t-xl); font-weight: 700; }
+.new-bin-row input { flex: 1; min-width: 0; min-height: var(--tap); border: 0; background: transparent; font: inherit; font-family: var(--font-hand); font-size: var(--t-xl); font-weight: 700; color: var(--ink); }
+.new-bin-row input::placeholder { color: var(--ink-2); }
+.new-bin-row input:focus { outline: none; }
+.new-bin-row:focus-within { border-style: solid; border-color: var(--ink); }
+
+/* Swipe a row left to remove. */
+.swipe { position: relative; border-radius: var(--r-md); touch-action: pan-y; }
+.swipe-under { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--s5); border-radius: var(--r-md); background: var(--bad); color: var(--paper); font-weight: 800; font-size: var(--t-sm); opacity: var(--reveal, 0); }
+.swipe-body { position: relative; transition: transform var(--dur-spring) var(--spring); }
+.swipe.removing .swipe-body { transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out); opacity: 0; }
+.swipe.swiping { cursor: grabbing; }
+.swipe.swiping .swipe-body > * { pointer-events: none; }
+
+/* Avatar color picker: folds away after a pick. */
+.me-ball { border: 0; background: transparent; padding: 0; border-radius: 50%; display: grid; place-items: center; min-width: var(--tap); min-height: var(--tap); transition: transform var(--dur-press) var(--ease-out); }
+.me-ball:active { transform: scale(var(--press-sm)); }
+.color-row { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: var(--tap); padding: var(--s1) var(--s3); border: 0; border-radius: var(--r-md); background: var(--paper); color: var(--ink); font-weight: 800; font-size: var(--t-md); text-align: left; transition: transform var(--dur-press) var(--ease-out); }
+.color-row:active { transform: scale(var(--press-lg)); }
+.color-row .grow { flex: 1; }
+.color-row .act { color: var(--ink-2); font-size: var(--t-sm); }
+.yp-fold { animation: unfold var(--dur-spring) var(--spring); transform-origin: top center; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
+
+/* Camera: shutter state on the nav button, draggable sampler and loupe. */
+.finder[data-mode='still'] .tap-layer { touch-action: none; }
+.finder .marks .mk { transition: transform 0s; }
+.finder .marks .mk.settle { transition: transform var(--dur-spring) var(--spring); }
+.loupe { position: absolute; left: 0; top: 0; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; overflow: hidden; pointer-events: none; z-index: 5; border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--ink), 0 12px 28px -8px rgba(0, 0, 0, 0.6); opacity: 0; transition: opacity var(--dur-press) var(--ease-out); }
+.loupe.on { opacity: 1; will-change: transform; }
+.loupe canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.loupe .cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.loupe .lhex { position: absolute; left: 50%; bottom: var(--s2); transform: translateX(-50%); background: var(--paper); color: var(--ink); border-radius: var(--r-pill); padding: 0 var(--s2); font-size: var(--t-xs); font-weight: 800; white-space: nowrap; }
+.nav a.shoot { transition: transform var(--dur-press) var(--ease-out); }
+.nav a.shoot[data-shutter='live'] { box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--ink); }
+.nav a.shoot:active { transform: scale(var(--press-shutter)); }
+
+/* Loading skeletons. */
+.skel { border-radius: var(--r-lg); background: linear-gradient(90deg, var(--card) 25%, var(--paper) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; min-height: 120px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skein-card.lifting, .bin-card.drop-target { transform: none; }
+}

@@ -1,0 +1,58 @@
+/* The idle camera panel, quiet buttons, and the page on a desktop. */
+/* Idle camera: a cream surface, not a dark viewfinder, until the camera or a photo is open. */
+.finder[data-mode='idle'] { background: var(--paper-2); color: var(--ink); height: auto; min-height: min(46dvh, 400px); display: grid; grid-template-columns: minmax(0, 1fr); }
+/* Under the field is the place of its message, so the padding there is small. */
+.finder[data-mode='idle'] .start { position: relative; z-index: 1; padding-bottom: var(--s2); }
+.finder[data-mode='idle'] .start h2 { color: var(--ink); }
+.finder[data-mode='idle'] .start p { color: var(--ink-2); }
+.finder[data-mode='idle'] .start .btn { background: var(--ink); color: var(--paper); }
+.finder[data-mode='idle'] .start .btn.ghost-dark { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 var(--stroke) var(--ink); }
+.start .row { width: 100%; max-width: 300px; flex-direction: column; align-items: stretch; }
+.start .row .btn { width: 100%; justify-content: center; }
+.hex-field { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: var(--s1); text-align: left; }
+.hex-field > label { align-self: flex-start; font-size: var(--t-sm); font-weight: 800; color: var(--ink-2); }
+.hex-field .hexrow, .hex-field > .swap { align-self: stretch; }
+/* The message starts at the left edge of the field and stays clear of its focus ring. */
+.finder[data-mode='idle'] .hex-field .warn-text { margin: var(--s2) 0 0; color: var(--warn); }
+.hex-field .btn { min-width: var(--tap); }
+/* Quiet remove buttons: the outline and the x use the soft line color. */
+/* Numbers first on the shelf summary. */
+.reach-num { font-family: var(--font-hand); font-weight: 700; font-size: var(--h-lg); line-height: 1; flex: none; min-width: 3ch; text-align: center; }
+.reach-meter { display: block; height: var(--s2); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--ink); overflow: hidden; margin: var(--s2) 0; }
+.reach-meter > i { display: block; height: 100%; background: var(--ink); border-radius: inherit; transform-origin: left; }
+.who2 b { overflow-wrap: anywhere; }
+/* Desktop: a real page instead of a phone column. */
+@media (min-width: 900px) {
+  .screen { max-width: var(--col-wide); padding-left: var(--s7); padding-right: var(--s7); }
+  /* One page width for every screen, so the header, the avatar and the left edge never move.
+     Forms and single lists read best in a column: on screens without .wide the content (not the
+     header) keeps the phone column width, on the same left edge. */
+  .screen:not(.wide) > :not(.hdr, dialog) { width: 100%; max-width: var(--col); }
+  .screen.cam > .hdr { padding-left: 0; padding-right: 0; }
+  .yarn-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s6); }
+  .nav { max-width: var(--col); }
+  .shelf-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s6); align-items: start; }
+  .screen.cam > .finder { width: 100%; max-width: 760px; margin: 0 auto; height: min(64dvh, 560px); }
+  .screen.cam { padding-left: var(--s7); padding-right: var(--s7); }
+  .screen.cam:has(> .sheet) { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: var(--s6); align-content: start; }
+  .screen.cam:has(> .sheet) > .hdr, .screen.cam:has(> .sheet) > .pick-banner { grid-column: 1 / -1; padding-left: 0 !important; padding-right: 0 !important; }
+  .screen.cam:has(> .sheet) > .finder { grid-column: 1; max-width: none; margin: 0; height: min(72dvh, 640px); }
+  .screen.cam > .sheet { grid-column: 2; margin-top: 0; border: var(--stroke) solid var(--ink); border-radius: var(--r-xl); }
+  .grid2 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+/* With a result below, the idle panel folds to its controls so the recipe shows. */
+.finder[data-compact='true'] { min-height: 0; }
+.finder[data-compact='true'] .start { padding: var(--s4) var(--s5) calc(var(--s6) + var(--s1)); gap: var(--s3); }
+.finder[data-compact='true'] .start h2, .finder[data-compact='true'] .start > .swap { display: none; }
+.finder[data-compact='true'] .start .row { flex-direction: row; max-width: none; }
+.finder[data-compact='true'] .start .row .btn { flex: 1; min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-md); }
+.finder[data-compact='true'] .hex-field { max-width: none; }
+/* One line in Caveat and in the fallback font, so the late web font does not shift the panel (CLS 0). */
+.start h2 { white-space: nowrap; font-size: min(var(--h-md), 8vw); }
+
+/* The fold "type a color" of the start screen: a quiet line. A camera message has its place under it before it comes. */
+.start > .more { width: 100%; max-width: 300px; }
+.start > .more > .fold { justify-content: center; align-items: center; padding: 0 var(--s7); }
+.start > .more .fold-name { font-family: var(--font-body); font-size: var(--t-md); font-weight: 800; color: var(--ink-2); }
+.start > .more .fold-sub { display: none; }
+.start .warn-text.hold-place { visibility: hidden; }

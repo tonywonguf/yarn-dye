@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.wrangler/
+*.log
+.dev.vars
+.scratch/
+dist-rec/
+dist-sweep/

@@ -1,0 +1,71 @@
+/* The colorway card, their named colors, the recipe for a yarn, and the mix of a bin. */
+/* Colorway card (src/ui/colorway.jsx, logic src/colorway.js) */
+.cw-card { gap: var(--s3); }
+.cw-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.cw-preview { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s3); align-items: end; }
+.cw-preview figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-width: 0; }
+.cw-preview figcaption { font-size: var(--t-xs); color: var(--ink-2); font-weight: 700; }
+.cw-styles { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.cw-parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; row-gap: var(--s3); }
+.cw-part { position: relative; background: var(--paper); border-radius: var(--r-md); padding: var(--s2) var(--s3) var(--s3); display: flex; flex-direction: column; gap: var(--s2); }
+/* FEEL.md 6b: the others move aside on the soft spring; the held row follows the finger with no transition. */
+.cw-parts.dragging .cw-part { transition: transform var(--dur-crit) var(--spring-crit); }
+.cw-parts.dragging .cw-part.lifted { z-index: 2; transition: none; box-shadow: var(--lift-shadow); }
+.cw-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2); }
+.cw-grip { width: var(--tap); height: var(--tap); margin-left: calc(-1 * var(--s2)); border: 0; padding: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; touch-action: none; cursor: grab; border-radius: var(--r-sm); }
+.cw-parts.dragging .cw-grip { cursor: grabbing; }
+.cw-dot { position: relative; width: var(--tap); height: var(--tap); border-radius: 50%; box-shadow: inset 0 0 0 var(--stroke) var(--ink); overflow: hidden; cursor: pointer; flex: none; }
+.cw-dot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; cursor: pointer; }
+.cw-dot:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cw-name { display: flex; flex-direction: column; min-width: 0; }
+.cw-x { width: var(--tap); height: var(--tap); margin-right: calc(-1 * var(--s2)); border: 0; padding: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.cw-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.cw-dyes { display: flex; flex-direction: column; gap: var(--s1); }
+.cw-dye { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2); font-size: var(--t-sm); }
+.cw-amt { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.cw-amt span { font-size: var(--t-xs); }
+.cw-dye.trace { opacity: 0.8; }
+.cw-jar { overflow-wrap: anywhere; line-height: 1.2; }
+
+/* Named colors */
+.name-row { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.name-btn { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--tap); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.own-line { font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); overflow-wrap: anywhere; }
+a.own-line { min-height: var(--tap); display: inline-flex; align-items: center; color: var(--ink); }
+.own-chip { align-self: flex-start; min-height: var(--tap); }
+.own-chip[aria-disabled='true'] { cursor: default; }
+.own-chip[aria-disabled='true']:active { transform: none; }
+.own-chip[aria-disabled='true'][aria-pressed='false'] { opacity: 0.45; }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--s3); }
+.pick-cell { display: flex; flex-direction: column; gap: var(--s1); }
+.pick-cell .ref-thumb { width: 100%; aspect-ratio: 1; }
+.pick-cell .ref-thumb img, .pick-cell .ref-thumb .thumb { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: var(--r-md); }
+.pick-cell a { min-height: var(--tap); display: flex; align-items: center; overflow-wrap: anywhere; }
+.link-btn { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.own-of { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+/* Recipes per yarn base */
+.hand-inline { font-family: var(--font-hand); overflow-wrap: anywhere; }
+.k-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); padding-block: var(--s1); }
+.k-row .k-role { font-weight: 800; min-width: 5.5em; }
+.k-row .note { flex: 1; margin: 0; }
+.base-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.base-row { min-height: var(--tap); display: flex; flex-direction: column; justify-content: center; padding: var(--s2) 0; color: var(--ink); text-decoration: none; }
+.base-row .hand { font-size: var(--t-xl); overflow-wrap: anywhere; }
+/* Named colors in colorways */
+button.cw-dot { border: 0; padding: 0; }
+button.cw-dot:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cw-own { display: inline-flex; align-items: center; gap: var(--s1); font-size: var(--t-xl); overflow-wrap: anywhere; }
+.used-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
+
+/* Bin mix (src/ui/binmix.jsx): the pinned card reuses the colorway card rows. */
+.mix-card { margin-bottom: var(--s4); }
+.mix-card .cw-head h2 { margin-right: auto; }
+.mix-empty { align-items: center; text-align: center; }
+.mix-empty-art { width: 60%; }
+.mix-missing { border: var(--stroke) dashed var(--warn); background: var(--paper-2); }
+.mix-missing .cw-dot { opacity: 0.5; }
+.mix-missing .k { color: var(--warn); }
+.mix-group { display: flex; flex-direction: column; gap: var(--s2); margin-top: var(--s3); }
+.move-name { display: inline-flex; align-items: center; gap: var(--s2); min-width: 0; }
+.mix-dot { width: var(--s6); height: var(--s6); cursor: default; }
+.move-row[disabled] { opacity: 0.6; }

@@ -1,0 +1,30 @@
+{
+  "name": "yarn-dye",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Photo to light-corrected yarn color to dye recipe. Runs fully on the phone.",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "dev": "bun scripts/build.mjs --serve",
+    "test": "bun test test/",
+    "bench:light": "bun scripts/lighting-bench.mjs",
+    "e2e": "playwright test",
+    "personas": "bun scripts/build.mjs --no-analytics && node e2e/personas/run.mjs; node scripts/persona-report.mjs",
+    "e2e:auth": "playwright test -c playwright.auth.config.mjs"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "bun": "1.4.2",
+    "wrangler": "4.176.0"
+  },
+  "allowScripts": {
+    "bun@1.4.2": true,
+    "esbuild@0.28.2": true
+  },
+  "license": "MIT"
+}

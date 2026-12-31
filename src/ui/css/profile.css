@@ -1,0 +1,52 @@
+/* The profile and the color picker of the yarn ball. */
+/* Profile */
+.me-hero { display: flex; flex-direction: column; align-items: center; gap: var(--s1); text-align: center; padding: var(--s2) 0; }
+.me-name { font-size: var(--h-lg); }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: var(--tap); }
+.set-row label { display: flex; flex-direction: column; min-width: 0; }
+.switch { position: relative; width: 52px; height: 32px; flex: none; border-radius: var(--r-pill); border: var(--stroke) solid var(--ink); background: var(--paper); padding: 0; }
+.switch .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); transition: transform var(--dur) var(--ease-out); }
+.switch[aria-checked='true'] { background: var(--ink); }
+.switch[aria-checked='true'] .knob { background: var(--paper); transform: translateX(20px); }
+.switch:disabled { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) { .switch .knob, .me-btn { transition: none; } }
+.center a { color: var(--ink-2); }
+.clamp1 { padding-right: var(--s1); }
+
+/* Yarn-ball color picker (src/ui/picker.jsx) */
+.yp { display: flex; flex-direction: column; gap: var(--s3); overflow-anchor: none; }
+.yp-svg { width: 100%; max-width: 320px; aspect-ratio: 1; align-self: center; touch-action: none; user-select: none; -webkit-user-select: none; overflow: visible; -webkit-tap-highlight-color: transparent; }
+.yp-ring:focus, .yp-pad:focus { outline: none; }
+.yp-ring:focus-visible .yp-knot-in circle:first-child { stroke-width: 4.5; }
+.yp-pad:focus-visible .yp-dot circle { stroke-width: 5; }
+.yp-hints text { font-family: var(--font-hand); font-size: 15px; font-weight: 700; fill: var(--ink-2); text-anchor: middle; opacity: 0.55; transition: opacity var(--dur) var(--ease-out); }
+.yp-svg.drag-shade .yp-hints text { opacity: 1; }
+.yp-knot-in { transition: transform var(--dur-spring) var(--spring); }
+.yp-svg.drag-hue .yp-knot-in { transform: scale(1.18); transition-duration: var(--dur-press); }
+.yp-ball { transition: transform var(--dur-spring) var(--spring); }
+.yp-svg.drag-shade .yp-ball { transform: scale(0.96); transition-duration: var(--dur-press); }
+.yp-thread { transform-origin: 40px 60px; }
+.yp-svg.dragging .yp-thread { animation: yp-wiggle 520ms ease-in-out infinite alternate; }
+@keyframes yp-wiggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.yp-row { position: relative; display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+/* What is wrong with the hex is in the gap under the row, so the picks stay in their place. */
+.yp-row > .yp-bad { position: absolute; top: calc(100% + var(--s1)); left: 0; margin: 0; white-space: nowrap; }
+.yp-hex { display: flex; align-items: center; gap: var(--s2); height: 48px; padding: 0 var(--s4); border: var(--stroke) solid var(--ink); border-radius: var(--r-md); background: var(--paper); }
+.yp-hex input { width: 8ch; border: 0; background: transparent; outline: none; font: inherit; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: var(--t-input); font-weight: 800; letter-spacing: 0.04em; color: var(--ink); }
+.yp-hex:focus-within { outline: var(--stroke) solid var(--ink); outline-offset: 2px; }
+.yp-hex input[aria-invalid='true'] { color: var(--bad); }
+.yp-name { font-size: var(--h-sm); min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.yp-drop { align-self: flex-start; }
+.yp-picks { display: flex; flex-direction: column; gap: var(--s1); }
+.yp-skeins { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.yp-skein { width: var(--tap); height: var(--tap); padding: 0; border: var(--stroke) solid transparent; border-radius: var(--r-sm); background: transparent; display: grid; place-items: center; transition: transform var(--dur-press) var(--ease-out); }
+.yp-skein svg { width: 36px; height: 24px; filter: url(#boil); }
+.yp-skein:active { transform: scale(var(--press-sm)); }
+.yp-skein[aria-pressed='true'] { border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .yp-knot-in, .yp-ball, .yp-hints text { transition: none; }
+  .yp-svg.dragging .yp-thread { animation: none; }
+  .yp-svg.drag-hue .yp-knot-in, .yp-svg.drag-shade .yp-ball { transform: none; }
+}
+.pick-banner { margin: 0 var(--s5) var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-pill); background: var(--ink); color: var(--paper); font-weight: 800; font-size: var(--t-sm); text-align: center; }
+.pick-sheet { gap: var(--s3); }

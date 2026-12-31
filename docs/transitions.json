@@ -1,0 +1,872 @@
+[
+ {
+  "id": "dialog:viewer",
+  "kind": "dialog",
+  "component": "PhotoViewer",
+  "at": "src/ui/photo-viewer.jsx:87",
+  "open": "showModal()",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:386",
+    "label": "PhotoViewer in colors.jsx"
+   },
+   {
+    "at": "src/ui/ref-photo.jsx:84",
+    "label": "PhotoViewer in ref-photo.jsx"
+   }
+  ]
+ },
+ {
+  "id": "fold:color-more",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/colors.jsx:328",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:328",
+    "label": "more about this color"
+   }
+  ]
+ },
+ {
+  "id": "fold:lot",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/colors.jsx:113",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:113",
+    "label": "lot options"
+   }
+  ]
+ },
+ {
+  "id": "fold:meta-grid",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/recipe.jsx:236",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/recipe.jsx:236",
+    "label": "color data"
+   }
+  ]
+ },
+ {
+  "id": "fold:other-mixes",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/mix-picker.jsx:47",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/mix-picker.jsx:47",
+    "label": "other ways to mix this color"
+   }
+  ]
+ },
+ {
+  "id": "fold:pv-more",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/preview-more.jsx:23",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/preview-more.jsx:23",
+    "label": "more"
+   }
+  ]
+ },
+ {
+  "id": "fold:recipe-more",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/recipe.jsx:194",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/recipe.jsx:194",
+    "label": "more"
+   }
+  ]
+ },
+ {
+  "id": "fold:recipe-settings",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/recipe-pot.jsx:114",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/recipe-pot.jsx:114",
+    "label": "recipe settings"
+   }
+  ]
+ },
+ {
+  "id": "fold:shelf-reach",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/shelf.jsx:92",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/shelf.jsx:92",
+    "label": "mixable colors"
+   }
+  ]
+ },
+ {
+  "id": "fold:type-color",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/camera.jsx:438",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/camera.jsx:438",
+    "label": "type a color"
+   }
+  ]
+ },
+ {
+  "id": "fold:yarn-more",
+  "kind": "fold",
+  "component": "More",
+  "at": "src/ui/yarn.jsx:363",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/yarn.jsx:363",
+    "label": "more about this yarn"
+   }
+  ]
+ },
+ {
+  "id": "fold:yp-fold",
+  "kind": "fold",
+  "component": "fold",
+  "at": "src/ui/profile.jsx:108",
+  "open": "aria-expanded",
+  "triggers": [
+   {
+    "at": "src/ui/profile.jsx:108",
+    "label": "Close the yarn color picker"
+   },
+   {
+    "at": "src/ui/profile.jsx:143",
+    "label": "color-row"
+   }
+  ]
+ },
+ {
+  "id": "route:add",
+  "kind": "route",
+  "component": "route",
+  "at": "src/ui/shelf.jsx:61",
+  "open": "#/add",
+  "triggers": [
+   {
+    "at": "src/ui/shelf.jsx:61",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "route:camera",
+  "kind": "route",
+  "component": "route",
+  "at": "src/actions/mix.js:90",
+  "open": "#/camera",
+  "triggers": [
+   {
+    "at": "src/actions/mix.js:90",
+    "label": ""
+   },
+   {
+    "at": "src/ui/colors.jsx:57",
+    "label": "Sample a color"
+   },
+   {
+    "at": "src/ui/colors.jsx:176",
+    "label": ""
+   },
+   {
+    "at": "src/ui/nav-bar.jsx:47",
+    "label": ""
+   },
+   {
+    "at": "src/ui/profile.jsx:155",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "route:color",
+  "kind": "route",
+  "component": "route",
+  "at": "src/actions/save.js:171",
+  "open": "#/color",
+  "triggers": [
+   {
+    "at": "src/actions/save.js:171",
+    "label": ""
+   },
+   {
+    "at": "src/ui/colors.jsx:70",
+    "label": "color-card"
+   },
+   {
+    "at": "src/ui/colors.jsx:165",
+    "label": "Back to"
+   },
+   {
+    "at": "src/ui/recipe.jsx:198",
+    "label": "open its page"
+   },
+   {
+    "at": "src/ui/result.jsx:68",
+    "label": "near-line"
+   }
+  ]
+ },
+ {
+  "id": "route:guide",
+  "kind": "route",
+  "component": "route",
+  "at": "src/ui/guide.jsx:18",
+  "open": "#/guide",
+  "triggers": [
+   {
+    "at": "src/ui/guide.jsx:18",
+    "label": ""
+   },
+   {
+    "at": "src/ui/guide.jsx:184",
+    "label": ""
+   },
+   {
+    "at": "src/ui/guide.jsx:213",
+    "label": ""
+   },
+   {
+    "at": "src/ui/profile.jsx:255",
+    "label": "Guide: pictures and words"
+   }
+  ]
+ },
+ {
+  "id": "route:journal",
+  "kind": "route",
+  "component": "route",
+  "at": "src/actions/bins.js:19",
+  "open": "#/journal",
+  "triggers": [
+   {
+    "at": "src/actions/bins.js:19",
+    "label": ""
+   },
+   {
+    "at": "src/actions/save.js:65",
+    "label": ""
+   },
+   {
+    "at": "src/actions/save.js:73",
+    "label": ""
+   },
+   {
+    "at": "src/actions/save.js:129",
+    "label": ""
+   },
+   {
+    "at": "src/actions/save.js:132",
+    "label": ""
+   },
+   {
+    "at": "src/ui/colors.jsx:307",
+    "label": "bin-row"
+   },
+   {
+    "at": "src/ui/nav-bar.jsx:41",
+    "label": "Main"
+   }
+  ]
+ },
+ {
+  "id": "route:profile",
+  "kind": "route",
+  "component": "route",
+  "at": "src/ui/avatar.jsx:27",
+  "open": "#/profile",
+  "triggers": [
+   {
+    "at": "src/ui/avatar.jsx:27",
+    "label": "me-btn"
+   },
+   {
+    "at": "src/ui/camera-screen.jsx:64",
+    "label": "Back to my profile"
+   },
+   {
+    "at": "src/ui/main.jsx:130",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "route:recipe",
+  "kind": "route",
+  "component": "route",
+  "at": "src/ui/colors.jsx:284",
+  "open": "#/recipe",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:284",
+    "label": "base-row"
+   },
+   {
+    "at": "src/ui/colors.jsx:294",
+    "label": "Add a yarn base"
+   },
+   {
+    "at": "src/ui/colors.jsx:340",
+    "label": ""
+   },
+   {
+    "at": "src/ui/colors.jsx:357",
+    "label": "used-row"
+   },
+   {
+    "at": "src/ui/journal.jsx:163",
+    "label": "journal-card"
+   },
+   {
+    "at": "src/ui/result.jsx:88",
+    "label": "Get the recipe"
+   }
+  ]
+ },
+ {
+  "id": "route:shelf",
+  "kind": "route",
+  "component": "route",
+  "at": "src/actions/shelf.js:25",
+  "open": "#/shelf",
+  "triggers": [
+   {
+    "at": "src/actions/shelf.js:25",
+    "label": ""
+   },
+   {
+    "at": "src/actions/shelf.js:35",
+    "label": ""
+   },
+   {
+    "at": "src/ui/nav-bar.jsx:63",
+    "label": ""
+   },
+   {
+    "at": "src/ui/recipe-yarn.jsx:124",
+    "label": "yarn shelf"
+   }
+  ]
+ },
+ {
+  "id": "route:yarn",
+  "kind": "route",
+  "component": "route",
+  "at": "src/actions/shelf.js:32",
+  "open": "#/yarn",
+  "triggers": [
+   {
+    "at": "src/actions/shelf.js:32",
+    "label": ""
+   },
+   {
+    "at": "src/ui/colors.jsx:183",
+    "label": "Add a yarn"
+   },
+   {
+    "at": "src/ui/yarn.jsx:49",
+    "label": ""
+   },
+   {
+    "at": "src/ui/yarn.jsx:60",
+    "label": "Add my first yarn"
+   },
+   {
+    "at": "src/ui/yarn.jsx:91",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:AddPartSheet@journal",
+  "kind": "sheet",
+  "component": "AddPartSheet",
+  "at": "src/ui/journal.jsx:217",
+  "open": "!!adding && mixed",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:122",
+    "label": "Bins"
+   }
+  ]
+ },
+ {
+  "id": "sheet:BaseChooser@colors",
+  "kind": "sheet",
+  "component": "BaseChooser",
+  "at": "src/ui/colors.jsx:387",
+  "open": "logging",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:251",
+    "label": "Set the target from a new photo"
+   },
+   {
+    "at": "src/ui/colors.jsx:273",
+    "label": "Log a batch"
+   }
+  ]
+ },
+ {
+  "id": "sheet:bin-h",
+  "kind": "sheet",
+  "component": "Sheet",
+  "at": "src/ui/journal.jsx:231",
+  "open": "sheet && sheet.kind === 'bin'",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:111",
+    "label": "bin options"
+   }
+  ]
+ },
+ {
+  "id": "sheet:bin-style-h",
+  "kind": "sheet",
+  "component": "Sheet",
+  "at": "src/ui/journal.jsx:203",
+  "open": "sheet && sheet.kind === 'style'",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:240",
+    "label": "bin-style-btn"
+   }
+  ]
+ },
+ {
+  "id": "sheet:ColorNameSheet@colors",
+  "kind": "sheet",
+  "component": "ColorNameSheet",
+  "at": "src/ui/colors.jsx:385",
+  "open": "naming",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:234",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:ColorNameSheet@naming-sheet",
+  "kind": "sheet",
+  "component": "ColorNameSheet",
+  "at": "src/ui/naming-sheet.jsx:7",
+  "open": "!!naming",
+  "triggers": [
+   {
+    "at": "src/actions/colors.js:30",
+    "label": ""
+   },
+   {
+    "at": "src/actions/colors.js:31",
+    "label": ""
+   },
+   {
+    "at": "src/actions/colors.js:33",
+    "label": ""
+   },
+   {
+    "at": "src/ui/camera-screen.jsx:49",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:explain-h",
+  "kind": "sheet",
+  "component": "Sheet",
+  "at": "src/ui/explain-sheet.jsx:15",
+  "open": "open",
+  "triggers": [
+   {
+    "at": "src/ui/binmix.jsx:120",
+    "label": "colorway: Add one more color."
+   },
+   {
+    "at": "src/ui/colorway.jsx:112",
+    "label": "colorway: "
+   },
+   {
+    "at": "src/ui/profile.jsx:167",
+    "label": "yarn: "
+   },
+   {
+    "at": "src/ui/profile.jsx:168",
+    "label": "dos: Rounding"
+   },
+   {
+    "at": "src/ui/profile.jsx:169",
+    "label": "stock: Rounding"
+   },
+   {
+    "at": "src/ui/profile.jsx:178",
+    "label": "rounding: "
+   },
+   {
+    "at": "src/ui/recipe-pot.jsx:116",
+    "label": "stock: Rounding"
+   },
+   {
+    "at": "src/ui/recipe-pot.jsx:126",
+    "label": "rounding: "
+   },
+   {
+    "at": "src/ui/recipe-pot.jsx:134",
+    "label": "pinch: "
+   },
+   {
+    "at": "src/ui/recipe-yarn.jsx:132",
+    "label": "fiber: no yarn picked"
+   },
+   {
+    "at": "src/ui/recipe.jsx:213",
+    "label": "conf: "
+   },
+   {
+    "at": "src/ui/recipe.jsx:218",
+    "label": "dos: "
+   },
+   {
+    "at": "src/ui/recipe.jsx:225",
+    "label": "de: How sure is this?"
+   },
+   {
+    "at": "src/ui/yarn-steps.jsx:19",
+    "label": "yarn: "
+   }
+  ]
+ },
+ {
+  "id": "sheet:JarSheet@shelf",
+  "kind": "sheet",
+  "component": "JarSheet",
+  "at": "src/ui/shelf.jsx:105",
+  "open": "!!jarId && shelf.some((d) => d.id === jarId)",
+  "triggers": [
+   {
+    "at": "src/ui/shelf.jsx:76",
+    "label": "jar-row"
+   }
+  ]
+ },
+ {
+  "id": "sheet:MoveSheet:entry@journal",
+  "kind": "sheet",
+  "component": "MoveSheet",
+  "at": "src/ui/journal.jsx:259",
+  "open": "sheet && sheet.kind === 'entry'",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:67",
+    "label": ""
+   },
+   {
+    "at": "src/ui/journal.jsx:173",
+    "label": "card-move"
+   }
+  ]
+ },
+ {
+  "id": "sheet:MoveSheet:move@journal",
+  "kind": "sheet",
+  "component": "MoveSheet",
+  "at": "src/ui/journal.jsx:275",
+  "open": "sheet && sheet.kind === 'move'",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:237",
+    "label": "Move to another bin"
+   }
+  ]
+ },
+ {
+  "id": "sheet:MoveSheet@colors",
+  "kind": "sheet",
+  "component": "MoveSheet",
+  "at": "src/ui/colors.jsx:388",
+  "open": "adding",
+  "triggers": [
+   {
+    "at": "src/ui/colors.jsx:315",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:MoveSheet@ref-photo",
+  "kind": "sheet",
+  "component": "MoveSheet",
+  "at": "src/ui/ref-photo.jsx:65",
+  "open": "move",
+  "triggers": [
+   {
+    "at": "src/ui/ref-photo.jsx:57",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:NameSheet:new+rename@journal",
+  "kind": "sheet",
+  "component": "NameSheet",
+  "at": "src/ui/journal.jsx:185",
+  "open": "sheet && (sheet.kind === 'new' || sheet.kind === 'rename')",
+  "triggers": [
+   {
+    "at": "src/ui/journal.jsx:106",
+    "label": ""
+   },
+   {
+    "at": "src/ui/journal.jsx:134",
+    "label": "bin-new-card"
+   },
+   {
+    "at": "src/ui/journal.jsx:234",
+    "label": "Rename"
+   }
+  ]
+ },
+ {
+  "id": "sheet:NameSheet@recipe",
+  "kind": "sheet",
+  "component": "NameSheet",
+  "at": "src/ui/recipe.jsx:255",
+  "open": "making",
+  "triggers": [
+   {
+    "at": "src/ui/recipe.jsx:129",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:photo-h",
+  "kind": "sheet",
+  "component": "Sheet",
+  "at": "src/ui/photo-sheet.jsx:63",
+  "open": "!!lost",
+  "triggers": [
+   {
+    "at": "src/ui/use-lost-photo.js:18",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "sheet:preview-h",
+  "kind": "sheet",
+  "component": "Sheet",
+  "at": "src/ui/see-knitted.jsx:36",
+  "open": "opened % 2 === 1",
+  "triggers": [
+   {
+    "at": "src/ui/see-knitted.jsx:26",
+    "label": ""
+   },
+   {
+    "at": "src/ui/see-knitted.jsx:36",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "id": "toast",
+  "kind": "toast",
+  "component": "Toast",
+  "at": "src/ui/components.jsx",
+  "open": "setToast",
+  "triggers": [
+   {
+    "at": "src/actions/bins.js:14",
+    "label": "That bin could not be made here."
+   },
+   {
+    "at": "src/actions/bins.js:18",
+    "label": "New bin made"
+   },
+   {
+    "at": "src/actions/bins.js:26",
+    "label": "A bin cannot go inside itself or nest deeper tha"
+   },
+   {
+    "at": "src/actions/bins.js:29",
+    "label": "Bin moved"
+   },
+   {
+    "at": "src/actions/colors.js:19",
+    "label": "Named ${r.color.name}. The app now knows it."
+   },
+   {
+    "at": "src/actions/colors.js:53",
+    "label": "That bin could not be made here."
+   },
+   {
+    "at": "src/actions/colors.js:59",
+    "label": "That bin is gone. Try again."
+   },
+   {
+    "at": "src/actions/colors.js:89",
+    "label": "Not kept. The depth of a kept recipe is from 0.0"
+   },
+   {
+    "at": "src/actions/colors.js:92",
+    "label": "Kept the ${c ? c.name : ''} recipe for ${x.base}"
+   },
+   {
+    "at": "src/actions/colors.js:98",
+    "label": "The target of ${c ? c.name : 'this color'} is no"
+   },
+   {
+    "at": "src/actions/colors.js:102",
+    "label": "Removed lot ${b.lot}"
+   },
+   {
+    "at": "src/actions/colors.js:105",
+    "label": "Copied the label"
+   },
+   {
+    "at": "src/actions/colors.js:106",
+    "label": "Could not copy. Press and hold the label to copy"
+   },
+   {
+    "at": "src/actions/colors.js:113",
+    "label": "Removed ${c ? c.name : 'the color'}"
+   },
+   {
+    "at": "src/actions/entries.js:14",
+    "label": "Removed from journal"
+   },
+   {
+    "at": "src/actions/entries.js:20",
+    "label": "Moved to ${f ? f.name : 'the journal'}"
+   },
+   {
+    "at": "src/actions/entries.js:25",
+    "label": "That bin could not be made here."
+   },
+   {
+    "at": "src/actions/mix.js:22",
+    "label": "That bin is gone. Try again."
+   },
+   {
+    "at": "src/actions/mix.js:41",
+    "label": "mixOf"
+   },
+   {
+    "at": "src/actions/mix.js:75",
+    "label": "Removed ${(p && p.entry && viewOf(p.entry, cur.c"
+   },
+   {
+    "at": "src/actions/mix.js:99",
+    "label": "hid"
+   },
+   {
+    "at": "src/actions/shelf.js:9",
+    "label": "Removed ${d.name}"
+   },
+   {
+    "at": "src/actions/shelf.js:13",
+    "label": "Added ${d.name} to your shelf"
+   },
+   {
+    "at": "src/actions/shelf.js:32",
+    "label": "That yarn is not saved yet."
+   },
+   {
+    "at": "src/actions/shelf.js:36",
+    "label": "Removed ${yarnTitle(y)}"
+   },
+   {
+    "at": "src/actions/shelf.js:45",
+    "label": "Dyed ${skeins} ${skeins === 1 ? 'skein' : 'skein"
+   },
+   {
+    "at": "src/ui/main.jsx:131",
+    "label": "Your yarn ball is now ${color.hex}"
+   },
+   {
+    "at": "src/ui/ops.js:27",
+    "label": "Swatch card saved as an image. Print it or send "
+   },
+   {
+    "at": "src/ui/ops.js:34",
+    "label": "exportText"
+   },
+   {
+    "at": "src/ui/ops.js:50",
+    "label": "importText"
+   },
+   {
+    "at": "src/ui/ops.js:55",
+    "label": "e"
+   },
+   {
+    "at": "src/ui/use-account.js:26",
+    "label": "You are signed out. New colors stay on this phon"
+   },
+   {
+    "at": "src/ui/use-account.js:98",
+    "label": "refused"
+   },
+   {
+    "at": "src/ui/use-account.js:109",
+    "label": "Sign-in did not finish. Try again."
+   },
+   {
+    "at": "src/ui/use-account.js:113",
+    "label": "Signed in as ${u.name || u.email}. Syncing your "
+   },
+   {
+    "at": "src/ui/use-account.js:155",
+    "label": "Signed out. Your shelf and journal stay on this "
+   },
+   {
+    "at": "src/ui/use-account.js:164",
+    "label": "Account and synced data deleted. This phone keep"
+   },
+   {
+    "at": "src/ui/use-account.js:168",
+    "label": "Could not reach sign-in. Are you online?"
+   },
+   {
+    "at": "src/ui/use-backup.js:51",
+    "label": "Photo backup is on. ${done ? 'Your photos now al"
+   },
+   {
+    "at": "src/ui/use-backup.js:55",
+    "label": "Photo backup is off. The photos that are in it s"
+   },
+   {
+    "at": "src/ui/use-backup.js:71",
+    "label": "The photos in your private backup are deleted."
+   }
+  ]
+ }
+]

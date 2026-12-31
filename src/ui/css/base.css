@@ -1,0 +1,120 @@
+/* The page, the sketch outline, the one screen header, the buttons and the cards. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); }
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-md);
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--r-sm); }
+/* A title or a text that gets the focus from the app (tabindex -1), so VoiceOver reads on from there, is not a control:
+   no ring. This is the only rule for it. */
+:is(h1, h2, h3, p, div)[tabindex='-1']:focus { outline: none; }
+button, input, select { font: inherit; color: inherit; }
+input, select, textarea { font-size: var(--t-input); }
+button { cursor: pointer; }
+a { color: var(--ink); } /* never the blue of the browser; a class can make it lighter */
+.num { font-variant-numeric: tabular-nums; }
+p, li, .note { text-wrap: pretty; }
+.hand { font-family: var(--font-hand); font-weight: 700; line-height: 1; }
+.muted { color: var(--ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+#app { min-height: 100%; }
+.screen {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(var(--s4) + var(--safe-top)) var(--s5) calc(var(--nav-h) + var(--safe-bottom) + var(--s6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.screen.cam { padding: var(--safe-top) 0 calc(var(--nav-h) + var(--safe-bottom)); gap: 0; }
+/* Paper strip under the iPhone status bar so content never scrolls under the clock. */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: var(--safe-top); background: var(--paper); z-index: 15; }
+
+/* Sketch outline */
+.sk { position: relative; isolation: isolate; }
+.sk > .sk-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; }
+
+/* Header */
+/* One header for every screen: ScreenHeader in components.jsx, DESIGN.md "Layout grid".
+   Row 1 is one 44 px line: lead, title, action, avatar. The first title line is centered on it,
+   also when a long title wraps, so the avatar and the back button never move. */
+.hdr { display: grid; grid-template-columns: minmax(0, 1fr) auto var(--tap); grid-template-areas: 'title action avatar' 'sub sub sub'; column-gap: var(--s2); row-gap: 0; align-items: start; }
+.hdr.has-lead { grid-template-columns: var(--tap) minmax(0, 1fr) auto var(--tap); grid-template-areas: 'lead title action avatar' 'sub sub sub sub'; }
+.hdr-lead { grid-area: lead; }
+.hdr-title { grid-area: title; min-width: 0; min-height: var(--tap); }
+.hdr-title h1 { margin: 0; padding-top: calc((var(--tap) - 1em) / 2); font-family: var(--font-hand); font-size: var(--h-md); font-weight: 700; line-height: 1; overflow-wrap: anywhere; }
+.hdr--root .hdr-title h1 { font-size: var(--h-lg); }
+.hdr--brand .hdr-title { display: flex; align-items: center; }
+.hdr--brand .brand span { line-height: 1; }
+.hdr-action { grid-area: action; display: flex; align-items: center; gap: var(--s1); min-height: var(--tap); }
+.hdr-avatar { grid-area: avatar; width: var(--tap); height: var(--tap); }
+.hdr-sub { grid-area: sub; display: flex; flex-direction: column; gap: var(--s1); min-width: 0; margin-top: var(--s1); }
+.hdr-sub p { margin: 0; color: var(--ink-2); font-size: var(--t-md); }
+/* The camera screen has no side padding (the finder is full width), so its header brings its own. */
+.screen.cam > .hdr { padding: var(--s4) var(--s5) var(--s3); }
+/* The loading screen holds the header row: one 44 px line, so nothing jumps when the screen comes in. */
+.skel.hdr-skel { min-height: var(--tap); height: var(--tap); }
+.brand { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+/* Large phone text: the brand wraps, it never pushes the page sideways. */
+.brand span { font-family: var(--font-hand); font-size: var(--h-md); font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+
+/* Buttons */
+.btn {
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-md);
+  font-weight: 800;
+  font-size: var(--t-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.btn:active { transform: scale(var(--press-md)); }
+/* Doodle icons keep about a fifth of their box as air; pull a leading icon closer to its label. */
+.ic { flex: none; }
+.btn > .ic:first-child, .btn .swap > * > .ic:first-child { margin: 0 calc(-1 * var(--s1)) 0 calc(-1 * var(--s2)); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.big { min-height: 52px; font-size: var(--t-lg); border-radius: var(--r-lg); }
+.btn.block { width: 100%; }
+.btn.small { min-height: var(--tap); padding: 0 var(--s3); font-size: var(--t-sm); }
+.btn:disabled, .btn[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+.btn[aria-disabled='true']:active { transform: none; }
+/* Done, not refused: the button keeps its full contrast. */
+.btn.primary[aria-disabled='true'] { opacity: 1; }
+/* A control that waits for the camera, a file or the server. */
+.btn[aria-busy='true'] { cursor: progress; }
+.icon-btn { width: var(--tap); height: var(--tap); padding: 0; }
+.btn.danger { color: var(--bad); }
+
+.chips { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.chip {
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-pill);
+  font-weight: 800;
+  font-size: var(--t-sm);
+}
+.chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--r-lg); padding: var(--s3) var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+.card.dashed { background: transparent; }
+.card h2 { margin: 0; font-family: var(--font-hand); font-size: var(--h-sm); font-weight: 700; line-height: 1.1; }
+.card p { margin: 0; }

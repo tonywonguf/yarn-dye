@@ -1,0 +1,12 @@
+@font-face { font-family: 'Caveat'; src: url('/fonts/caveat-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/nunito-latin.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+:root { --paper: #fbf7f0; --ink: #2b2a33; --ink-2: #5d5866; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.55 'Nunito', system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 20px 64px; }
+h1, h2 { font-family: 'Caveat', cursive; line-height: 1.1; }
+h1 { font-size: 44px; margin: 8px 0 0; }
+h2 { font-size: 28px; margin: 28px 0 8px; }
+.date { color: var(--ink-2); margin-top: 4px; }
+a { color: var(--ink); font-weight: 800; }
+li { margin-bottom: 8px; text-wrap: pretty; }
+p { text-wrap: pretty; }

@@ -1,0 +1,73 @@
+/* The fields and the recipe card. */
+/* Fields */
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.fields.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { position: relative; display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-xs); font-weight: 800; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.field-k { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); min-height: var(--s5); }
+/* The message has its place in the gap under the field, so nothing moves while the user types. */
+.field-hint { position: absolute; top: calc(100% + var(--s1)); left: 0; white-space: nowrap; color: var(--bad); text-transform: none; letter-spacing: 0; font-size: var(--t-xs); line-height: 1.2; }
+.fields > .field:nth-child(3) .field-hint { left: auto; right: 0; }
+.card .fields { margin-bottom: var(--s2); }
+.field input[aria-invalid='true'] { color: var(--bad); }
+.field .box { display: flex; align-items: center; height: var(--tap); padding: 0 var(--s3); border-radius: var(--r-md); background: var(--card); }
+.field input, .text-input {
+  width: 100%; min-width: 0; border: 0; background: transparent; outline: none;
+  font-weight: 800; font-size: var(--t-lg); color: var(--ink); padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.field .unit { color: var(--ink-2); font-size: var(--t-md); font-weight: 800; text-transform: none; }
+.field:focus-within .box, .yf-pct:focus-within .box { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search { display: flex; align-items: center; gap: var(--s2); min-width: 0; height: 48px; padding: 0 var(--s4); border-radius: var(--r-md); background: var(--card); }
+.search:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: var(--t-input); font-weight: 700; }
+.search input::placeholder, .text-input::placeholder, .note-input::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* The banner of a color page, and a swatch. */
+.banner { height: 160px; flex: none; }
+.banner > .fill, .swatch > .fill { position: absolute; inset: var(--s1); z-index: -2; }
+.banner > .fill { border-radius: var(--r-xl); }
+.swatch { flex: none; border-radius: 50%; }
+.swatch > .fill { inset: 3px; border-radius: 50%; }
+.banner .label { position: absolute; left: var(--s4); right: auto; max-width: calc(100% - 2 * var(--s4)); bottom: var(--s3); background: var(--paper); border-radius: var(--r-md); padding: var(--s1) var(--s3) var(--s2); }
+.banner .label .hand { font-size: var(--h-sm); }
+.banner .label .hex { font-weight: 800; font-size: var(--t-md); }
+.banner .conf { position: absolute; right: var(--s3); top: var(--s3); background: var(--paper); border: 0; border-radius: var(--r-pill); min-height: var(--tap); padding: var(--s1) var(--s3); font-size: var(--t-xs); font-weight: 800; }
+.conf.high { color: var(--ok); }
+.conf.medium, .conf.approximate { color: var(--warn); }
+.conf.low { color: var(--bad); }
+/* With large text the line of the fold goes under its label. */
+.fold { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: var(--s1) var(--s2); min-height: var(--tap); padding: 0 var(--s7) 0 0; border: 0; background: transparent; text-align: left; color: var(--ink); }
+.more { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.more-body { display: flex; flex-direction: column; gap: var(--s4); }
+.more-body[hidden] { display: none; }
+/* A fold in the head of a card: the heading, then the value in use as the button. */
+.fold-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s2); }
+.fold-head .fold { margin-left: auto; }
+.fold-head .fold-sub { flex: none; font-size: var(--t-sm); color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: var(--s1); }
+.fold > .fold-name { font-family: var(--font-hand); font-size: var(--h-sm); font-weight: 700; line-height: 1; }
+.fold-sub { flex: 1 1 12ch; font-size: var(--t-xs); color: var(--ink-2); font-weight: 700; min-width: 0; }
+.fold .chev { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; transition: transform var(--dur) var(--ease-out); }
+.fold[aria-expanded='true'] .chev { transform: rotate(180deg); }
+.more-body.meta-grid:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.meta-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: var(--s2) var(--s3); border: 0; background: transparent; border-radius: var(--r-md); text-align: left; min-height: var(--tap); transition: transform var(--dur-press) var(--ease-out); }
+.meta-cell:active { transform: scale(var(--press-md)); }
+.meta-cell .k { font-size: var(--t-xs); font-weight: 800; color: var(--ink-2); letter-spacing: 0.04em; }
+.meta-cell { min-width: 0; }
+.meta-cell .v { font-size: var(--t-md); font-weight: 800; overflow-wrap: anywhere; }
+.jar-row .who2 b { font-weight: 800; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.2; }
+.link { border: 0; background: transparent; padding: 0; font-weight: 800; color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; text-align: left; }
+.pinch { align-self: flex-start; font-size: var(--t-xs); font-weight: 800; color: var(--warn); }
+.link { font-size: var(--t-sm); }
+/* The text stays small, the place for the finger is as tall as a button. */
+.link { position: relative; }
+.link::after { content: ''; position: absolute; inset: min(0px, calc((100% - var(--tap)) / 2)) 0; }
+.ink { color: var(--ink); font-weight: 800; }
+.compare { display: flex; align-items: center; gap: var(--s3); }
+.compare .pair { display: flex; }
+.compare .pair > * + * { margin-left: calc(-1 * var(--s3)); }
+.toggle { display: flex; gap: var(--s2); }
+.note { font-size: var(--t-sm); color: var(--ink-2); }
+.screen > p.note { margin: 0; } /* the screen gap spaces it, like every other first block */
+.warn-text { color: var(--warn); font-weight: 800; font-size: var(--t-sm); }
+.k.muted { font-size: var(--t-xs); font-weight: 800; letter-spacing: 0.04em; }

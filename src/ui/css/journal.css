@@ -1,0 +1,64 @@
+/* The account line, the avatar button, the bins, the reference photo and the photo viewer. */
+/* Account */
+.acct.row { flex-direction: row; align-items: center; gap: var(--s3); border: 0; text-align: left; color: var(--ink); min-height: var(--tap); }
+.acct .avatar { width: var(--s8); height: var(--s8); border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-family: var(--font-hand); font-size: var(--h-sm); flex: none; }
+.acct .google { align-self: flex-start; }
+.acct-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.btn.danger-fill { background: var(--bad); color: var(--paper); }
+.confirm { background: var(--paper); }
+.sheet-body a, .note a { color: var(--ink); font-weight: 800; }
+
+/* Top-right avatar (profile and sign-in). Fixed size in both states: no layout shift. */
+.me-btn { width: var(--tap); height: var(--tap); flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--ink); transition: transform var(--dur-press) var(--ease-out); }
+.me-btn:active { transform: scale(var(--press-sm)); }
+.me-btn:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: 2px; }
+.grow { flex: 1; }
+.center { text-align: center; }
+.clamp1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* Journal: bins and colors */
+.crumbs { font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); overflow-wrap: anywhere; }
+.crumbs a { position: relative; color: var(--ink-2); }
+.crumbs a::after { content: ''; position: absolute; inset: min(0px, calc((100% - var(--tap)) / 2)) 0; }
+.bin-bar { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.bin-card { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3); border-radius: var(--r-lg); background: var(--card); text-decoration: none; color: var(--ink); min-width: 0; }
+.bin-card .hand { font-size: var(--h-sm); }
+.skein-card { min-width: 0; }
+.thumb { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; background: var(--paper); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-in { animation: fade-in var(--dur) var(--ease-out); }
+@keyframes fade-in { from { opacity: 0; } }
+.thumb-chip { position: absolute; right: var(--s2); bottom: var(--s2); width: var(--s6); height: var(--s6); border-radius: 50%; border: var(--stroke) solid var(--ink); }
+.sheet-actions { display: flex; flex-direction: column; gap: var(--s2); }
+.name-form { display: flex; flex-direction: column; gap: var(--s2); }
+.move-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.move-row { width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s2) var(--s4); border: 0; border-radius: var(--r-md); background: var(--paper); color: var(--ink); text-align: left; }
+.move-row .hand { font-size: var(--t-xl); }
+.move-row[aria-current='true'] { background: var(--ink); color: var(--paper); }
+.move-row[aria-current='true'] .note { color: var(--paper); }
+
+/* Reference photo on a saved color */
+.photo-acts, .photo-again { display: grid; gap: var(--s2); }
+.photo-again p { margin: 0; }
+.ref-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--s3); align-items: start; }
+.ref-thumb { padding: 0; border: var(--stroke) solid var(--ink); border-radius: var(--r-md); overflow: hidden; background: var(--paper); width: 120px; height: 120px; }
+.ref-thumb img, .ref-card-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ref-meta { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.ref-card-crop { display: flex; align-items: center; gap: var(--s2); }
+.ref-card-crop img { width: var(--s8); height: var(--s8); border: var(--stroke) solid var(--ink); border-radius: var(--r-sm); flex: none; }
+.note-input { width: 100%; resize: vertical; min-height: 64px; border: var(--stroke) solid var(--ink); border-radius: var(--r-md); background: var(--paper); padding: var(--s2) var(--s3); font: inherit; font-size: var(--t-input); color: var(--ink); }
+.note-input:focus-visible { outline: var(--stroke) solid var(--ink); outline-offset: 2px; }
+
+/* Full photo viewer */
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--safe-top) 0 var(--safe-bottom); border: 0; background: var(--finder); color: var(--paper); flex-direction: column; }
+.viewer[open] { display: flex; }
+.viewer::backdrop { background: var(--finder); }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: var(--s2) var(--s4); }
+.viewer-bar .note, .viewer-legend { color: var(--paper); opacity: 0.85; }
+.viewer-x { width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; background: var(--paper); color: var(--ink); display: grid; place-items: center; }
+/* The cell has the size of the stage. An auto cell takes the size of the photo in Safari, and the photo is cut off. */
+.viewer-stage { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; touch-action: none; }
+.viewer-none { margin: 0; padding: var(--s6) var(--s4); text-align: center; }
+.viewer-img { position: relative; width: min(100%, calc((100dvh - 140px) * var(--ar, 1))); max-height: 100%; transform-origin: center; will-change: transform; }
+.viewer-img img, .viewer-img svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.viewer-legend { display: flex; gap: var(--s4); justify-content: center; margin: 0; padding: var(--s2) var(--s4) var(--s3); font-size: var(--t-sm); font-weight: 700; }

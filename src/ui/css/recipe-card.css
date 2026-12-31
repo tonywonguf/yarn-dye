@@ -1,0 +1,161 @@
+/* The recipe card: the skein and its tag, the step buttons, the dye jar, the dye steps and the actions. */
+.rc-col { display: contents; }
+
+/* Skein and tag */
+.hero { position: relative; display: flex; flex-direction: column; flex: none; }
+.hank { display: block; width: 100%; max-width: var(--col); height: auto; margin: 0 auto; stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.hank path, .hank ellipse { vector-effect: non-scaling-stroke; }
+.hank .deep { stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 1.4px; }
+.hank .light { stroke: var(--card); stroke-opacity: 0.4; stroke-width: 1.4px; }
+.hank .eye { fill: var(--paper); }
+.tag { align-self: stretch; margin: calc(-1 * var(--s7)) 0 0 var(--s5); padding: var(--s2) var(--s4) var(--s3) var(--s8); background: var(--card); border-radius: var(--r-xl); display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); }
+.tag-hole { position: absolute; left: var(--s4); top: 50%; width: var(--s3); height: var(--s3); margin-top: calc(-1 * var(--s2)); border-radius: var(--r-pill); border: var(--stroke) solid var(--ink-2); background: var(--paper); }
+/* The string ends at its drawn point 43,80, which lies on the hole: 22 px from the left, half way down. */
+.tag-string { position: absolute; left: calc(var(--s4) + var(--s3) / 2 - 43px); top: calc(50% - 80px); width: 50px; height: 92px; overflow: visible; fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; z-index: 1; pointer-events: none; }
+/* The name has the height of its button before a save too, so a save moves nothing. */
+.tag .name-row { max-width: 100%; min-height: var(--tap); }
+.tag .name-row .hand { font-family: var(--font-hand); font-size: var(--h-lg); font-weight: 700; line-height: 1; overflow-wrap: anywhere; }
+.tag-line { margin: 0; font-size: var(--t-md); color: var(--ink-2); }
+.tag-line b { color: var(--ink); font-weight: 800; }
+.tag .hex { font-weight: 800; }
+.tag .conf { font-size: var(--t-xs); }
+/* A short phone screen (Safari with its toolbar): a low skein, so the first dye of the pot is in the first view. */
+@media (max-height: 740px) and (max-width: 899px) {
+  .hank { height: calc(var(--tap) * 1.2); }
+  .tag .name-row .hand { font-size: var(--h-md); }
+  .tag { margin-top: calc(-1 * var(--s6)); padding-block: var(--s1) var(--s2); gap: 0; }
+  /* A shorter string, from its end on the hole up: it stays off the back button. */
+  .tag-string { transform: scaleY(0.7); transform-origin: 43px 80px; }
+  .tag-string path { vector-effect: non-scaling-stroke; }
+}
+
+/* The place of "Saved" with its Undo, next to the yarn weight: it is there from the start, so the message covers nothing and moves nothing. */
+.toast-place { grid-column: 2 / -1; display: grid; align-items: end; justify-items: end; }
+.toast-place > .toast { position: static; margin: 0; max-width: 100%; padding-block: var(--s1); padding-right: var(--s1); }
+
+/* Yarn and depth with less and more */
+.fields.two.steps { gap: var(--s2) var(--s3); }
+.field--step .field-k { text-transform: none; letter-spacing: 0; font-size: var(--t-md); }
+.field--step .box { justify-content: center; padding: 0; height: calc(var(--tap) + var(--s1)); }
+.field--step .box input { flex: 0 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: var(--t-xl); }
+/* A number of 5 or 6 characters: smaller, so it stays between the two buttons. */
+.field--step .box input.long { font-size: var(--t-input); }
+.field--step .box .unit { margin-right: auto; padding-left: 2px; }
+.box-step { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; background: transparent; border-radius: var(--r-md); color: var(--ink); transition: transform var(--dur-press) var(--ease-out); }
+.box-step:active { transform: scale(var(--press-sm)); }
+.box-step:disabled { opacity: 0.45; }
+@media (max-width: 359px) {
+  .fields.two.steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Texts that take the place of each other: one cell with the size of the longest one (src/ui/swap.jsx) */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; min-width: 0; transition: opacity var(--dur) var(--ease-out); }
+.swap-off { opacity: 0; pointer-events: none; }
+.btn .swap > * { display: flex; align-items: center; justify-content: center; gap: var(--s2); }
+
+/* The dye jar and its dye lines. The glass has one size, so nothing moves with another dye. Longer text goes on below it. */
+.pour { --jar-h: calc(var(--tap) * 5); display: grid; grid-template-columns: clamp(72px, 31%, 104px) minmax(0, 1fr); align-items: start; }
+.jar-side { position: relative; min-width: 0; height: var(--jar-h); }
+.jar-art { position: absolute; left: 0; top: 0; display: block; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.jar-glass { stroke-width: 2.2; }
+.jar-shine { stroke: var(--card); stroke-width: 4; stroke-opacity: 0.55; }
+.jar-lead { stroke: var(--ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.jar-line { transition: opacity var(--dur) var(--ease-out); }
+.jar-line.out { opacity: 0; }
+/* Other shares: the borders of the layers, the lines and the dots slide. Another dye: its color fades in over the old one. */
+.slides { transition: transform var(--dur-crit) var(--spring-crit); }
+.still .slides { transition: none; }
+.tint-in { animation: tint-in var(--dur-crit) var(--spring-crit); }
+@keyframes tint-in { from { opacity: 0; } }
+.dye-lines { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; min-height: var(--jar-h); }
+.dye-line { position: relative; display: flex; align-items: center; gap: var(--s2); min-height: 64px; padding: var(--s2) 0 var(--s2) var(--s1); }
+.dye-line + .dye-line { border-top: var(--stroke) solid var(--paper-2); }
+.dye-line .who2 { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.dye-line .grams { font-size: var(--h-sm); font-weight: 800; line-height: 1.1; }
+.dye-line .grams small { font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); }
+.dye-line .dye-name { font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.dye-line .dye-what { align-self: stretch; }
+.dye-what > * { display: flex; flex-direction: column; align-items: flex-start; }
+.dye-what span { font-size: var(--t-xs); color: var(--ink-2); }
+.dye-line.trace .grams { color: var(--ink-2); }
+.dye-tick { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 0; background: transparent; }
+/* The whole dye line is the place for their finger. */
+.dye-tick::after { content: ''; position: absolute; inset: 0; }
+.tick-ring { width: var(--s7); height: var(--s7); display: grid; place-items: center; border-radius: var(--r-pill); border: var(--stroke) solid var(--ink-2); background: var(--card); color: var(--card); transition: transform var(--dur-press) var(--ease-out); }
+.tick-ring .ic { opacity: 0; transform: scale(0.5); transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out); }
+.dye-tick:active .tick-ring { transform: scale(var(--press-sm)); }
+.dye-tick[aria-pressed='true'] .tick-ring { background: var(--ink); border-color: var(--ink); }
+.dye-tick[aria-pressed='true'] .ic { opacity: 1; transform: none; }
+.dye-line:has(.dye-tick[aria-pressed='true']) .grams, .dye-line:has(.dye-tick[aria-pressed='true']) .dye-name { color: var(--ink-2); text-decoration: line-through; }
+.bath { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s6); border-top: var(--stroke) solid var(--line); padding-top: var(--s2); color: var(--ink-2); }
+.bath b { font-size: var(--t-xl); font-weight: 800; color: var(--ink); }
+
+/* Other ways to mix this color: one row for each mix */
+.mix-pick { outline: none; }
+.mix-pick .more-body { gap: var(--s1); margin-top: var(--s2); }
+.mix-row { display: flex; align-items: center; gap: var(--s3); min-height: var(--tap); padding: var(--s3) 0; font-size: var(--t-sm); }
+.mix-row + .mix-row { border-top: var(--stroke) solid var(--paper-2); }
+/* The press is on the radio dot, so that the row does not move under their finger. */
+.mix-row:active input { transform: scale(var(--press-sm)); }
+.mix-row input { transition: transform var(--dur-press) var(--ease-out); appearance: none; flex: none; width: var(--s6); height: var(--s6); margin: 0; border: var(--stroke) solid var(--ink-2); border-radius: var(--r-pill); background: var(--card); }
+.mix-row input:checked { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 var(--s1) var(--card); }
+.mix-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.mix-dyes { display: flex; flex-direction: column; }
+.mix-dye { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.dye-dot { display: inline-block; width: var(--s3); height: var(--s3); margin-right: var(--s1); border: 1.5px solid var(--ink); border-radius: var(--r-pill); vertical-align: -1px; }
+.mix-pick .more { gap: 0; }
+.mix-more { margin: 0; }
+@media (forced-colors: active) {
+  .mix-row input { appearance: auto; }
+}
+
+/* The grams for one skein */
+/* The height of the button that it takes the place of. */
+.dyed-note { display: flex; align-items: center; min-height: var(--tap); margin: 0; }
+.skein-share { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-sm); }
+.skein-share b { color: var(--ink); }
+
+/* Dye steps on a thread */
+.dye-steps h2 { margin: var(--s2) 0 var(--s3); font-family: var(--font-hand); font-size: var(--h-md); font-weight: 700; line-height: 1; }
+.dye-steps ol { list-style: none; margin: 0; padding: 0; }
+.dye-steps li { position: relative; display: flex; align-items: flex-start; gap: var(--s3); min-height: 56px; }
+.dye-steps li:last-child { min-height: 0; }
+.dye-steps li:not(:last-child)::after { content: ''; position: absolute; left: calc(var(--s4) - 2px); top: var(--s7); bottom: 0; width: var(--s1); background: var(--yarn); }
+.dye-steps li:first-child::after { background: var(--paper-2); }
+.step-n { flex: none; width: var(--s7); height: var(--s7); display: grid; place-items: center; border-radius: var(--r-pill); border: var(--stroke) solid var(--ink); background: var(--card); font-weight: 800; }
+.dye-steps p { margin: 0; padding-top: var(--s1); font-weight: 800; font-size: var(--t-lg); }
+.dye-steps p span { display: block; font-weight: 700; font-size: var(--t-md); color: var(--ink-2); }
+
+/* Actions: two quiet ones, and Save to journal above the tab bar. */
+/* Two of these links can be one under the other, so each one has its own height for a finger. */
+#recipe-more > .link { min-height: var(--tap); }
+.card-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s2); }
+.card-actions .btn { flex: 1 1 auto; }
+@media (max-width: 359px) {
+  .card-actions .btn { flex: 1 1 100%; }
+}
+.save-bar { position: sticky; bottom: calc(var(--nav-h) + var(--safe-bottom)); z-index: 2; margin: auto calc(-1 * var(--s5)) 0; padding: var(--s2) var(--s5); background: var(--paper); border-top: var(--stroke) solid var(--paper-2); }
+/* A control that gets the focus never goes behind the Save bar. */
+html:has(.save-bar) { scroll-padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + var(--tap) + var(--s7)); }
+
+/* Desktop: the color on the left, the pot in the middle, the steps and the rest on the right. */
+@media (min-width: 900px) {
+  .screen.recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--s6); align-content: start; align-items: start; }
+  .screen.recipe > .hdr { grid-column: 1 / -1; }
+  .rc-col { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+  .save-bar { position: static; margin: var(--s2) 0 0; padding: 0; border: 0; }
+  .card-actions { margin-top: 0; }
+  .screen.recipe .fields.two.steps { grid-template-columns: minmax(0, 1fr); }
+  /* Without the dye steps: two columns, and the rest is under the pot. The last row takes the spare height. */
+  .screen.recipe.no-method { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr; }
+  .screen.recipe.no-method > .rc-look { grid-column: 1; grid-row: 2 / span 2; }
+  .screen.recipe.no-method > .rc-pot { grid-column: 2; grid-row: 2; }
+  .screen.recipe.no-method > .rc-do { grid-column: 2; grid-row: 3; }
+}
+
+/* The wanted and the expected color with their names, and the verdict next to them. */
+.compare.two-up { flex-wrap: wrap; }
+.compare.two-up figure { display: flex; flex-direction: column; align-items: center; gap: var(--s1); margin: 0; font-size: var(--t-xs); font-weight: 800; color: var(--ink-2); }
+.compare.two-up > .swap { flex: 1 1 10ch; }
+.recipe .more-body > .fields { grid-template-columns: minmax(0, 1fr); }

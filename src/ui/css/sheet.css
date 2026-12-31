@@ -1,0 +1,93 @@
+/* The bottom sheet, its scrim, the page scroll lock and the change of screens. */
+/* Open dialogs keep scroll to themselves (modern web guides: prevent-page-scroll-under-modal-dialog). */
+dialog:modal { overscroll-behavior: contain; }
+/* Page scroll lock while a sheet is open (src/viewport.js lockScroll). Only on html: the body is one screen high, so
+   overflow: hidden there cut off the page below the first screen. */
+html.sheet-lock { overflow: hidden; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* Screen changes: a short cross-fade (src/vt.js). The nav keeps its own layer, so it does not fade. */
+.nav { view-transition-name: nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur); animation-timing-function: var(--ease-out); }
+
+/* Bottom sheet (explainers, about) */
+/* Keyboard: --kb is the room for the keyboard from src/viewport.js (set on the dialog while it is open). The panel ends
+   above the room, and its card color goes on under it (box-shadow), so the keyboard comes over the card and the sheet
+   does not move. Below zero (Safari moved the visible part past the end of the page), the dialog goes down with it. */
+.sheet-dlg {
+  /* Room for the sheet: 62% of the screen, so the page stays in view, or with the keyboard open all of the visible part but a top strip. */
+  --sheet-max: min(62dvh, calc(100dvh - var(--kb-room) - var(--s6) - var(--safe-top)));
+  --kb-room: max(0px, var(--kb, 0px));
+  margin: auto auto min(0px, var(--kb, 0px)); width: 100%; max-width: 480px; max-height: calc(var(--sheet-max) + var(--kb-room)); padding: 0; border: 0; background: transparent; overflow: hidden; color: var(--ink); }
+/* The panel moves inside this clip box. overflow: clip, not hidden: a hidden box can still scroll, and a moved panel
+   gave the dialog room to scroll. iPhone Safari scrolled it to show the focused close button while the panel was
+   still down, so a band of sheet text showed (FEEL.md S12). The dialog stays the scroll container
+   that holds the scroll (overscroll-behavior: contain). */
+.sheet-clip { overflow: hidden; overflow: clip; padding-bottom: var(--kb-room); }
+/* The scrim reaches past the layout viewport, so no page shows when Safari moves the visual viewport with the keyboard open. */
+/* The backdrop moves on the curve and in the time of the panel, so it never leads the panel (FEEL.md section 12):
+   open on the soft spring, close on the sheet close class, a release on the curve that src/gesture.js gives (--sheet-ease). */
+.sheet-dlg::backdrop { inset: -100lvh 0; background: var(--scrim); opacity: var(--sheet-dim, 1); transition: opacity var(--sheet-t, var(--dur-sheet)) var(--sheet-ease, var(--spring-crit)); }
+.sheet-dlg.dragging::backdrop { transition: none; }
+.sheet-dlg.closing::backdrop { opacity: 0; transition-duration: var(--sheet-t, var(--dur-sheet-out)); transition-timing-function: var(--sheet-ease, var(--ease-sheet-out)); }
+/* The motion has ended (src/ui/sheet.jsx moves). */
+.sheet-dlg.still::backdrop { transition: none; }
+/* One sheet replaces another: the new one takes the backdrop at full strength, the old one lets it go at once (no flash). */
+.sheet-dlg.handoff-out::backdrop { opacity: 0; transition: none; }
+/* The first frame of an open, or of a close that the parent asked for: no motion yet (src/ui/sheet.jsx painted). */
+.sheet-dlg.holding::backdrop { opacity: 0; transition: none; }
+.sheet-dlg.holding.handoff::backdrop { opacity: 1; }
+/* A sheet that the parent closed (src/ui/kit.jsx): closed, so the page takes taps, and drawn until it has slid out.
+   ::backdrop goes with the top layer, so it draws its own scrim, which fades with the panel. */
+.sheet-dlg.slide-away { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+.sheet-dlg.slide-away .sheet-clip { position: relative; }
+.sheet-dlg.slide-away::before { content: ''; position: fixed; inset: -100lvh 0; background: var(--scrim); opacity: var(--sheet-dim, 1); }
+.sheet-dlg.slide-away.closing:not(.holding)::before { animation: scrim-out var(--dur-sheet-out) var(--ease-sheet-out) forwards; }
+.sheet-dlg.slide-away.still::before { animation: none; opacity: 0; }
+.sheet-dlg.slide-away.handoff-out::before { display: none; }
+@keyframes scrim-out { from { opacity: var(--sheet-dim, 1); } to { opacity: 0; } }
+.sheet-panel {
+  background: var(--card); border-top: var(--stroke) solid var(--ink); border-radius: var(--r-xl) var(--r-xl) 0 0;
+  /* With the keyboard open the home bar area is under the keyboard, so that padding goes. */
+  padding: 0 var(--s5) calc(var(--s6) + max(0px, var(--safe-bottom) - var(--kb-room)));
+  max-height: var(--sheet-max); overflow: auto; overscroll-behavior: contain;
+  transition: transform var(--dur-sheet) var(--spring-crit);
+  /* FEEL.md S2: when a drag up lifts the panel, a strip of the card color fills the gap under it. The same strips fill
+     the room for the keyboard: a shadow is as high as the panel, so three of them reach the end of the room. */
+  --sheet-strip: calc(var(--sheet-bleed) + var(--kb-room));
+  box-shadow: 0 calc(var(--sheet-strip) / 3) 0 0 var(--card), 0 calc(var(--sheet-strip) * 2 / 3) 0 0 var(--card), 0 var(--sheet-strip) 0 0 var(--card);
+}
+.sheet-dlg.closing .sheet-panel { transition-duration: var(--dur-sheet-out); transition-timing-function: var(--ease-sheet-out); }
+@starting-style {
+  .sheet-dlg[open] .sheet-panel { transform: translateY(calc(100% + var(--kb-room))); }
+  .sheet-dlg[open]::backdrop { opacity: 0; }
+  .sheet-dlg.handoff[open]::backdrop { opacity: 1; }
+}
+/* Over the color balls of the list, which are positioned and come later. */
+.sheet-head { position: sticky; top: 0; z-index: 1; background: var(--card); display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: var(--s3) 0 var(--s2); touch-action: none; cursor: grab; }
+.sheet-about { display: grid; margin-right: var(--s3); }
+.sheet-about .cw-hank { width: auto; }
+.sheet-head .grab { grid-column: 1 / -1; width: 44px; height: 5px; border-radius: 3px; background: var(--ink); opacity: 0.35; justify-self: center; margin-bottom: var(--s2); }
+.sheet-head h2 { grid-column: 2; margin: 0; font-family: var(--font-hand); font-size: var(--h-md); font-weight: 700; line-height: 1; }
+.sheet-x { width: var(--tap); height: var(--tap); border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; padding: 0; margin-right: calc(-1 * var(--s3)); }
+.sheet-body { display: flex; flex-direction: column; gap: var(--s3); }
+.sheet-body p { margin: 0; font-size: var(--t-md); line-height: 1.5; }
+.explain-v { font-weight: 800; font-size: var(--t-lg); background: var(--paper); border-radius: var(--r-md); padding: var(--s2) var(--s3); align-self: flex-start; }
+.info-btn { position: relative; width: var(--s7); height: var(--s7); border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); padding: 0; display: grid; place-items: center; flex: none; }
+.info-btn::after { content: ''; position: absolute; inset: calc(-1 * var(--s2)); }
+.toggle { align-items: center; }
+
+.custom { display: flex; flex-direction: column; gap: var(--s3); }
+.custom .row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+/* What is wrong is in the gap under the fields, and the other messages have their own line, so nothing moves. */
+.custom .row + .row, .custom .row + .picker, .custom .picker + div { margin-top: var(--s3); }
+.row-msg { position: absolute; top: calc(100% + var(--s2)); left: 0; font-size: var(--t-xs); line-height: 1.2; }
+.form-news { min-height: 1lh; margin: calc(-1 * var(--s2)) 0; }
+.picker { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--finder); height: 220px; }
+.picker canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+.picker button.tap-layer { position: absolute; inset: 0; background: transparent; border: 0; width: 100%; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

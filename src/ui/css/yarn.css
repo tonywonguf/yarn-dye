@@ -1,0 +1,67 @@
+/* The batches of a color, the shelf tabs and the yarn shelf. */
+/* Batches: target and batch side by side, with paper labels (DESIGN.md rule 3). */
+.batch-sheet { gap: var(--s3); }
+.batch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.batch-sw { position: relative; min-height: 112px; border-radius: var(--r-lg); border: var(--stroke) solid var(--ink); display: flex; align-items: flex-end; padding: var(--s2); }
+.sw-label { background: var(--paper); border-radius: var(--r-md); padding: var(--s1) var(--s2); display: flex; flex-direction: column; max-width: 100%; }
+.sw-label .k { font-size: var(--t-sm); font-weight: 800; color: var(--ink-2); }
+.sw-label .hand { font-size: var(--t-lg); line-height: 1.1; overflow-wrap: anywhere; }
+.batch-words { margin: 0; font-weight: 800; font-size: var(--t-md); }
+.batch-words.ok { color: var(--ok); }
+.batch-steady { margin: 0; font-weight: 800; font-size: var(--t-md); }
+.batch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
+.batch-row { display: grid; grid-template-columns: 72px 1fr; gap: var(--s3); align-items: start; }
+.batch-row .ref-thumb { width: 72px; height: 72px; }
+.batch-text { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.batch-text .hand { font-size: var(--t-lg); overflow-wrap: anywhere; }
+.batch-label { font-size: var(--t-sm); color: var(--ink-2); overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.more-body.batch-acts { flex-flow: row wrap; gap: var(--s2); }
+.batch-text .fold > span:first-child { font-family: inherit; font-size: var(--t-sm); font-weight: 800; }
+
+/* Shelf tabs and yarn shelf */
+.pill-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.name-warn:empty { display: none; }
+.name-warn { display: flex; flex-direction: column; gap: var(--s2); }
+.name-line { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.name-line .btn { max-width: 50%; }
+.pill-tabs .chip { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--tap); text-decoration: none; color: var(--ink); font-size: var(--t-md); }
+.pill-tabs .chip[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.yarn-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2); border-radius: var(--r-md); background: var(--card); }
+.yarn-row.used-up .yarn-main > :first-child { opacity: 0.4; }
+.yarn-main { display: flex; align-items: center; gap: var(--s3); min-width: 0; min-height: var(--tap); color: var(--ink); text-decoration: none; }
+.yarn-main .who2 { display: flex; flex-direction: column; min-width: 0; }
+.yarn-main .who2 b { font-size: var(--t-md); }
+.yarn-main .who2 span { font-size: var(--t-xs); color: var(--ink-2); }
+.yarn-thumb { flex: none; object-fit: cover; border-radius: var(--r-sm); border: var(--stroke) solid var(--ink); }
+.empty-yarn { align-items: center; text-align: center; }
+.yarn-form { display: flex; flex-direction: column; gap: var(--s4); }
+.yarn-form .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); align-items: end; }
+/* The words of its fold name what the user filled in, one line or two: the name of the fold stays in its place. */
+.yarn-form .fold-sub { min-height: 2lh; }
+.yf-photo { display: flex; align-items: center; gap: var(--s4); }
+.yf-photo-btns { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); }
+.yf-img { width: 84px; height: 84px; object-fit: cover; border-radius: var(--r-md); border: var(--stroke) solid var(--ink); flex: none; }
+.yf-set { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.yf-set legend { padding: 0; margin-bottom: var(--s2); font-family: var(--font-hand); font-size: var(--h-sm); font-weight: 700; }
+.yf-pct { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: var(--s2); font-weight: 800; }
+.yf-pct .box { display: flex; align-items: center; height: var(--tap); padding: 0 var(--s3); border-radius: var(--r-md); background: var(--card); }
+.yf-pct .unit { color: var(--ink-2); font-weight: 800; }
+.yf-have .stepper { flex-wrap: nowrap; }
+.yf-have .step-input { flex: 1; width: 0; min-width: 0; }
+.field .step-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.yf-hint { position: relative; min-height: var(--tap); display: flex; align-items: center; }
+/* The other unit is in the line of the label, over the chips: there is place for it before the user types. */
+.yf-hint > .yf-same { position: absolute; bottom: 100%; left: 0; margin: 0; }
+.yf-errors { display: flex; flex-direction: column; gap: var(--s1); scroll-margin-bottom: calc(var(--nav-h) + var(--safe-bottom) + var(--s2)); }
+.yf-errors .warn-text { margin: 0; }
+.stepper { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.step-btn { width: var(--tap); height: var(--tap); border: 0; background: var(--card); border-radius: 50%; display: grid; place-items: center; padding: 0; font-size: var(--t-xl); font-weight: 800; color: var(--ink); }
+.step-btn:disabled { opacity: 0.4; }
+.step-input { width: 64px; height: var(--tap); text-align: center; border: var(--stroke) solid var(--ink); border-radius: var(--r-md); background: var(--card); font-size: var(--t-input); font-weight: 800; color: var(--ink); }
+.step-val { min-width: var(--s6); text-align: center; font-size: var(--t-xl); font-weight: 800; }
+.role-select.wide { width: 100%; height: var(--tap); }
+.yarn-pick { display: flex; flex-direction: column; gap: var(--s2); }
+.yarn-pick .role-select { color: var(--ink); }
+.yarn-pick .note, .yarn-pick .warn-text, .yarn-form > .note { margin: 0; }
+.yarn-form .link, .yf-kept .link { min-height: var(--tap); }
+.yf-kept { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }

@@ -1,0 +1,961 @@
+{
+  "generated": "2026-12-18",
+  "sources": [
+    "https://store.jacquardproducts.com/products/acid-dye (Wayback copy 2025-12-13; swatch images)",
+    "https://www.dharmatrading.com/dyes/dharma-acid-dyes.html (Wayback copy 2025-12-15; color-chip CSS)"
+  ],
+  "dyes": [
+    {
+      "brand": "Jacquard",
+      "number": "600",
+      "name": "Ecru",
+      "hex": "#F2DAC2",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "601",
+      "name": "Sun Yellow",
+      "hex": "#FEF200",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "602",
+      "name": "Bright Yellow",
+      "hex": "#F7DA00",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "603",
+      "name": "Golden Yellow",
+      "hex": "#F7941D",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "604",
+      "name": "Burnt Orange",
+      "hex": "#DE771B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "605",
+      "name": "Pumpkin Orange",
+      "hex": "#E87B1E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "606",
+      "name": "Deep Orange",
+      "hex": "#EF4E31",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "607",
+      "name": "Salmon",
+      "hex": "#F47B72",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "608",
+      "name": "Pink",
+      "hex": "#D80B8C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "609",
+      "name": "Scarlet",
+      "hex": "#EE1A30",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "610",
+      "name": "Burgundy",
+      "hex": "#BC133A",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "611",
+      "name": "Vermillion",
+      "hex": "#A6154C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "612",
+      "name": "Lilac",
+      "hex": "#9384BF",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "613",
+      "name": "Purple",
+      "hex": "#53256E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "614",
+      "name": "Violet",
+      "hex": "#483092",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "615",
+      "name": "Periwinkle",
+      "hex": "#6973AE",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "616",
+      "name": "Russet",
+      "hex": "#B72025",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "617",
+      "name": "Cherry Red",
+      "hex": "#ED1651",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "618",
+      "name": "Fire Red",
+      "hex": "#C71D38",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "619",
+      "name": "Crimson",
+      "hex": "#B91142",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "620",
+      "name": "Hot Fuchsia",
+      "hex": "#ED008C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "621",
+      "name": "Sky Blue",
+      "hex": "#0055A6",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "622",
+      "name": "Sapphire Blue",
+      "hex": "#1E3277",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "623",
+      "name": "Brilliant Blue",
+      "hex": "#21409A",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "624",
+      "name": "Turquoise",
+      "hex": "#009EDB",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "625",
+      "name": "Royal Blue",
+      "hex": "#180F5E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "626",
+      "name": "Navy Blue",
+      "hex": "#0E295E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "627",
+      "name": "Kelly Green",
+      "hex": "#3DB549",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "628",
+      "name": "Chartreuse",
+      "hex": "#D6DF22",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "629",
+      "name": "Emerald",
+      "hex": "#00843B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "630",
+      "name": "Spruce",
+      "hex": "#00303E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "631",
+      "name": "Teal",
+      "hex": "#01536B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "632",
+      "name": "Chestnut",
+      "hex": "#975032",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "633",
+      "name": "Aztec Gold",
+      "hex": "#C46918",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "634",
+      "name": "Olive",
+      "hex": "#8B724A",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "635",
+      "name": "Brown",
+      "hex": "#562C14",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "636",
+      "name": "Gold Ochre",
+      "hex": "#E29718",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "637",
+      "name": "Gun Metal",
+      "hex": "#011B54",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "638",
+      "name": "Silver Grey",
+      "hex": "#A696A0",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "639",
+      "name": "Jet Black",
+      "hex": "#1C020D",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "640",
+      "name": "Fluorescent Yellow",
+      "hex": "#F6E84A",
+      "fluorescent": true
+    },
+    {
+      "brand": "Jacquard",
+      "number": "641",
+      "name": "Fluorescent Orange",
+      "hex": "#F15024",
+      "fluorescent": true
+    },
+    {
+      "brand": "Jacquard",
+      "number": "642",
+      "name": "Fluorescent Red",
+      "hex": "#E11C52",
+      "fluorescent": true
+    },
+    {
+      "brand": "Jacquard",
+      "number": "643",
+      "name": "Magenta",
+      "hex": "#A41E53",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "644",
+      "name": "Vivid Violet",
+      "hex": "#4A308B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "645",
+      "name": "Blacklight Blue",
+      "hex": "#20BFD4",
+      "fluorescent": true
+    },
+    {
+      "brand": "Jacquard",
+      "number": "646",
+      "name": "Crocodile Green",
+      "hex": "#296040",
+      "fluorescent": false
+    },
+    {
+      "brand": "Jacquard",
+      "number": "647",
+      "name": "Aqua Tropic",
+      "hex": "#0697A8",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "401",
+      "name": "Brilliant Yellow",
+      "hex": "#FFEC05",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "402",
+      "name": "Fire Engine Red",
+      "hex": "#C41D33",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "403",
+      "name": "Flamingo Pink",
+      "hex": "#E16578",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "404",
+      "name": "Sapphire Blue",
+      "hex": "#222B79",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "405",
+      "name": "Deep Purple",
+      "hex": "#3A1C60",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "406",
+      "name": "Fluorescent Fuchsia",
+      "hex": "#ED288D",
+      "fluorescent": true
+    },
+    {
+      "brand": "Dharma",
+      "number": "407",
+      "name": "Caribbean Blue",
+      "hex": "#008CA7",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "408",
+      "name": "Teal Green",
+      "hex": "#08534F",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "409",
+      "name": "Dark Navy",
+      "hex": "#0A004F",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "410",
+      "name": "Kelly Green",
+      "hex": "#009A4C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "411",
+      "name": "Deep Magenta",
+      "hex": "#B9146B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "412",
+      "name": "Pink Orchid",
+      "hex": "#C73E8F",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "413",
+      "name": "True Black",
+      "hex": "#000001",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "414",
+      "name": "Sunflower Yellow",
+      "hex": "#FFDC1B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "415",
+      "name": "Midnight Blue",
+      "hex": "#1F2272",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "416",
+      "name": "Peacock Blue",
+      "hex": "#064E7E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "417",
+      "name": "Tobacco Leaf",
+      "hex": "#8B5C2B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "418",
+      "name": "Deep Maroon",
+      "hex": "#6A0C30",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "419",
+      "name": "Cayenne Red",
+      "hex": "#CB3E34",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "420",
+      "name": "Golden Straw",
+      "hex": "#C4A85C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "421",
+      "name": "Plum Dandy",
+      "hex": "#663366",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "422",
+      "name": "Bright Aqua",
+      "hex": "#5CCFBF",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "423",
+      "name": "Blazing Orange",
+      "hex": "#F26522",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "424",
+      "name": "True Turquoise",
+      "hex": "#00B6EA",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "425",
+      "name": "Amethyst",
+      "hex": "#9B3776",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "426",
+      "name": "Pecan Brown",
+      "hex": "#543F3F",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "427",
+      "name": "Sand Dune",
+      "hex": "#AFA694",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "428",
+      "name": "Chocolate Brown",
+      "hex": "#481F1B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "429",
+      "name": "Alpine Blue",
+      "hex": "#5C87CB",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "430",
+      "name": "Persimmon",
+      "hex": "#E8894E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "431",
+      "name": "Lilac",
+      "hex": "#705FA4",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "432",
+      "name": "Antique Mauve",
+      "hex": "#845565",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "433",
+      "name": "Strawberry Red",
+      "hex": "#DA5962",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "434",
+      "name": "Pistachio",
+      "hex": "#C4DF9B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "435",
+      "name": "Soft Tan",
+      "hex": "#C2B264",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "436",
+      "name": "Twilight Grey",
+      "hex": "#3C4854",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "437",
+      "name": "Purple Haze",
+      "hex": "#634B71",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "438",
+      "name": "Olive Brown",
+      "hex": "#5E5945",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "439",
+      "name": "Espresso Bean",
+      "hex": "#2C1C1C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "440",
+      "name": "Oxblood Red",
+      "hex": "#A12033",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "441",
+      "name": "Peach Blush",
+      "hex": "#F5A997",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "442",
+      "name": "Honey Mustard",
+      "hex": "#EFC550",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "443",
+      "name": "Tangelo",
+      "hex": "#D86142",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "444",
+      "name": "Electric Violet",
+      "hex": "#4B2B85",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "445",
+      "name": "Fluorescent Lemon",
+      "hex": "#FFFF00",
+      "fluorescent": true
+    },
+    {
+      "brand": "Dharma",
+      "number": "446",
+      "name": "Silver Grey",
+      "hex": "#8A8A8C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "447",
+      "name": "Emerald Green",
+      "hex": "#007951",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "448",
+      "name": "Chartreuse",
+      "hex": "#B7CB48",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "449",
+      "name": "Vanilla Cream",
+      "hex": "#FFF4B6",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "450",
+      "name": "Sage Leaf",
+      "hex": "#8FAC9B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "451",
+      "name": "Moss Green",
+      "hex": "#305722",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "452",
+      "name": "Forest Green",
+      "hex": "#0B473E",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "453",
+      "name": "Fawn",
+      "hex": "#AA7548",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "454",
+      "name": "Poinsettia",
+      "hex": "#BD243B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "455",
+      "name": "Royal Purple",
+      "hex": "#491953",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "456",
+      "name": "Fluorescent Safety Orange",
+      "hex": "#F97D1B",
+      "fluorescent": true
+    },
+    {
+      "brand": "Dharma",
+      "number": "457",
+      "name": "Extreme Blue",
+      "hex": "#28468C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "458",
+      "name": "Cabernet",
+      "hex": "#641A3C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "459",
+      "name": "Intense Iris",
+      "hex": "#40256D",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "460",
+      "name": "Saffron Spice",
+      "hex": "#CF702D",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "461",
+      "name": "Avocado",
+      "hex": "#6F752C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "462",
+      "name": "Teddy Bear Brown",
+      "hex": "#613E29",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "463",
+      "name": "Duckling",
+      "hex": "#FFE65B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "464",
+      "name": "Hyacinth",
+      "hex": "#979ECF",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "465",
+      "name": "Lichen",
+      "hex": "#B7BB59",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "466",
+      "name": "Baby Blue Eyes",
+      "hex": "#9AD1E4",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "467",
+      "name": "Mahogany",
+      "hex": "#7D4442",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "468",
+      "name": "Winter Green",
+      "hex": "#008671",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "469",
+      "name": "Golden Poppy",
+      "hex": "#FEC532",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "470",
+      "name": "Berry Crush",
+      "hex": "#A20069",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "471",
+      "name": "Sour Apple",
+      "hex": "#A5CA57",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "472",
+      "name": "Blued Steel",
+      "hex": "#003152",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "473",
+      "name": "Spearmint Breeze",
+      "hex": "#7FCBAE",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "474",
+      "name": "Valentine Blush",
+      "hex": "#ECB2BE",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "475",
+      "name": "Aubergine",
+      "hex": "#4A012D",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "476",
+      "name": "Toner Black",
+      "hex": "#231F20",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "477",
+      "name": "Cherry Bomb",
+      "hex": "#CC224C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "478",
+      "name": "Purple Pop",
+      "hex": "#A7509E",
+      "fluorescent": true
+    },
+    {
+      "brand": "Dharma",
+      "number": "479",
+      "name": "Radioactive",
+      "hex": "#C6D92C",
+      "fluorescent": true
+    },
+    {
+      "brand": "Dharma",
+      "number": "480",
+      "name": "Sea Spray",
+      "hex": "#6DB7BF",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "481",
+      "name": "Ballerina Pink",
+      "hex": "#FACBCA",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "482",
+      "name": "Delphinium Blue",
+      "hex": "#9EAFC5",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "483",
+      "name": "Chinese Red",
+      "hex": "#D62B4C",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "484",
+      "name": "Platinum",
+      "hex": "#C6C7C5",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "485",
+      "name": "Frozen Blue",
+      "hex": "#2ABEDA",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "486",
+      "name": "Champagne",
+      "hex": "#E9D6BA",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "487",
+      "name": "Indigo Blue",
+      "hex": "#1F578B",
+      "fluorescent": false
+    },
+    {
+      "brand": "Dharma",
+      "number": "488",
+      "name": "Ivory",
+      "hex": "#F3EAD7",
+      "fluorescent": false
+    }
+  ]
+}
