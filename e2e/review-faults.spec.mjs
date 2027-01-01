@@ -157,3 +157,11 @@ test('the small text buttons are as tall as a finger', async ({ page }) => {
   });
   expect(ok).toBe(true);
 });
+
+test('the links to privacy and terms open their pages on the dev server', async ({ page }) => {
+  for (const name of ['Privacy', 'Terms']) {
+    await page.goto('/#/profile');
+    await page.getByRole('link', { name, exact: true }).click();
+    await expect(page.locator('h1')).toContainText(name);
+  }
+});

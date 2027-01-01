@@ -2,7 +2,7 @@
 // Usage: bun scripts/build.mjs [--out DIR] [--serve] [--port 4173]
 //        --sites: a build for the sweep (e2e/sweep), where each handler says that it ran. Never deploy it.
 import { cpSync, rmSync, readdirSync, statSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { laterFiles } from './later-files.mjs';
 
@@ -82,10 +82,9 @@ if (process.argv.includes('--serve')) {
     port,
     fetch(req) {
       const url = new URL(req.url);
-      let p = decodeURIComponent(url.pathname);
-      if (p.endsWith('/')) p += 'index.html';
-      const f = join(dist, p);
-      if (!f.startsWith(dist) || !existsSync(f) || statSync(f).isDirectory()) return new Response(Bun.file(join(dist, 'index.html')));
+      let f = join(dist, decodeURIComponent(url.pathname));
+      if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
+      if (!f.startsWith(dist + sep) || !existsSync(f)) f = join(dist, 'index.html');
       return new Response(Bun.file(f));
     },
   });
