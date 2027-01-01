@@ -36,8 +36,8 @@ const { media } = await import('../src/ui/services.js');
 afterAll(() => Object.assign(globalThis, before));
 
 // One phone: the lists, the hook and the messages. The files in `here` are on this phone.
-async function phone({ here = [], journal = [], off = false } = {}) {
-  const cur = { current: { profile: { backupOff: off, syncOn: true }, journal, batches: [] } };
+async function phone({ here = [], journal = [], off = false, syncOn = true } = {}) {
+  const cur = { current: { profile: { backupOff: off, syncOn }, journal, batches: [] } };
   const says = [];
   let b;
   const App = () => ((b = useBackup({ cur, setProfile: (p) => (cur.current.profile = p), setToast: (t) => says.push(t), syncNow: async () => true, canRemove: () => true })), null);
@@ -62,6 +62,43 @@ test('off keeps the photos that only the backup has, and asks the server for not
   expect(p.on()).toBe(true);
   expect(await (await media.get('photo:a')).blob.text()).toBe('old phone');
   expect(p.says[1]).toEqual({ text: 'Photo backup is on. Your photos now also live in your private backup.' });
+});
+test('no photo goes up while sync is off: its color is not on the server, so another phone would remove it', async () => {
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], syncOn: false });
+  await p.backup.check();
+  await Bun.sleep(5);
+  expect([srv.log, srv.files.size]).toEqual([['GET'], 0]);
+  p.cur.current.profile.syncOn = true;
+  await p.backup.check();
+  while (!srv.files.size) await Bun.sleep(1);
+  expect([...srv.files.keys()]).toEqual(['photo:a']);
+});
+test('on while sync is off: the message says that the backup waits', async () => {
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], off: true, syncOn: false });
+  await p.backup.setOn(true);
+  expect([p.on(), srv.log, p.says]).toEqual([true, [], [{ text: 'Photo backup is on. It starts when sync is on.' }]]);
+});
+test('photos that are deleted while sync is off stay deleted', async () => {
+  srv.files = new Map([['photo:a', 'x']]);
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], syncOn: false });
+  expect(await p.backup.wipe()).toBe('');
+  p.cur.current.profile = { ...p.cur.current.profile, syncOn: true };
+  await p.backup.check();
+  await Bun.sleep(20);
+  expect([p.on(), srv.files.size]).toEqual([false, 0]);
+});
+test('no photo goes up while the delete is on its way', async () => {
+  srv.files = new Map(); // the server has deleted them, and its answer is on the way
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], syncOn: false });
+  let open;
+  srv.gate = new Promise((r) => (open = r));
+  const done = p.backup.wipe();
+  p.cur.current.profile = { ...p.cur.current.profile, syncOn: true };
+  await p.backup.check();
+  await Bun.sleep(20);
+  open();
+  expect(await done).toBe('');
+  expect(srv.log.filter((l) => l.startsWith('PUT'))).toEqual([]);
 });
 test('off without a network stays off', async () => {
   srv.offline = true;

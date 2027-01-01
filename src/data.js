@@ -9,7 +9,7 @@
 // Rules: a list is saved first and its change times second, so no change time on the phone is ahead of its
 // data. When a write fails, the change stays in memory, a sync still sends it, and the next write tries again.
 import { stamp, toItems, mergeItems, applyItems, healTimes } from './sync.js';
-import { migrateJournal } from './colorway.js';
+import { isEntry, migrateJournal } from './colorway.js';
 import { cleanFolders, openedRings } from './binclean.js';
 import { cleanYarn } from './yarn.js';
 import { cleanColors } from './owncolor.js';
@@ -27,7 +27,7 @@ const PHONE_ONLY = ['syncOn', 'backupOff', 'recent'];
 // kind (sync and change times) -> the name of the list in `cur`, its store functions, its cleaning and order.
 const KINDS = {
   shelf: { list: 'shelf', load: 'loadShelf', save: 'saveShelf', meta: 'meta', clean: (l) => l },
-  journal: { list: 'journal', load: 'loadJournal', save: 'saveJournal', meta: 'meta', clean: migrateJournal, sort: newest('savedAt') },
+  journal: { list: 'journal', load: 'loadJournal', save: 'saveJournal', meta: 'meta', clean: (l) => migrateJournal(l.filter(isEntry)), sort: newest('savedAt') },
   folder: { list: 'folders', load: 'loadFolders', save: 'saveFolders', meta: 'meta', clean: cleanFolders },
   yarn: { list: 'yarn', load: 'loadYarn', save: 'saveYarn', meta: 'meta', clean: (l) => l.map(cleanYarn).filter(Boolean) },
   color: { list: 'colors', load: 'loadColors', save: 'saveColors', meta: 'meta2', clean: cleanColors },

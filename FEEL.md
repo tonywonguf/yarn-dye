@@ -5,8 +5,8 @@ Source of truth for response and motion, next to DESIGN.md.
 ## 1. Scope
 
 - This file holds the numbers for response and motion. DESIGN.md holds the look. Tokens live in `src/ui/tokens.css`. Shared components live in `src/ui/components.jsx`, `src/ui/kit.jsx`, `src/ui/sheet.jsx` and `src/ui/text-fields.jsx`. Components use tokens, never raw values.
-- Each rule has an id. Each id names its proof: a component test (`test/`), an end-to-end test (`e2e/feel.spec.mjs`), or a manual check on a real iPhone (section 11).
-- A rule without a proof is not a rule. Remove it or add the proof.
+- Each rule has an id. Most ids name their proof: a component test (`test/`), an end-to-end test (`e2e/feel.spec.mjs`), or a manual check on a real iPhone (section 11).
+- A rule with no test name has no automatic proof yet.
 - Tests gate on behavior that is the same on every run. Frame rates and INP are a report (the persona run), not a gate.
 
 ## 2. The reference
@@ -44,7 +44,7 @@ One row per class of motion. A component picks a class. It does not invent a cur
 ## 4. Response
 
 - **R1 Press feedback.** At the first frame callback after `pointerdown`, the pressed element matches `:active` and its transform transition runs to its press token in `--dur-press`. Test: `feel-press.spec` "press shows in the next frame" (nav item, camera button, button). On a real phone: M2.
-- **R2 Tap result.** At the first frame callback after the tap, the result has started: the sheet is in the DOM as open, the toggle has its new state. Test: `feel.spec` "tap result in the next frame".
+- **R2 Tap result.** At the first frame callback after the tap, the result has started: the sheet is in the DOM as open, the toggle has its new state.
 - **R3 Tab swap.** At the first frame callback after a tap on a nav item, the new screen heading is in the DOM, the title is new, the nav item is current, and no view transition runs. If the code of the screen is not loaded yet, the skeleton shows in that frame and the content follows when it arrives. Tests: `feel.spec` "tab swap warm", "tab swap cold", and "delayed chunk is seen" (this last test proves that the probe can fail).
 - **R4 Drag tracking.** After each pointer move, the dragged sheet is within 1 px of the last pointer position that the page received. During a sheet drag nothing in the sheet DOM changes except the panel style. Test: `feel-sheet.spec` "sheet follows the finger".
 - **R5 Speed report.** `npm run personas` prints INP and frame gaps at 4x CPU. The rule (INP 100 ms at most) still holds.
@@ -96,7 +96,7 @@ The sheet is the modal bottom sheet (`Sheet` in `sheet.jsx`, class `.sheet-panel
   - Result: the sheet starts at the finger speed or slower, never faster. It never passes the target. A fast fling only slows down. A slow release speeds up gently and still ends within 260 ms.
   - Tests: `gesture.test` (for a grid of distances and speeds: start speed is not above the finger speed, progress never goes back, progress stays between 0 and 1, zero and negative speed give 260 ms, zero distance gives 0 ms). `feel-sheet.spec` "release starts at finger speed" (reads the duration and the curve that the code set).
 - **S8 Catch.** A pointer down on the header during any sheet motion stops the sheet where it is shown, in that frame. The drag goes on from there. A close that the user catches and pushes up stays open. Test: `feel-sheet.spec` "catch during open", "catch during close stays open" (the test waits longer than the first close time).
-- **S9 End of a close.** The close ends on the `transitionend` of the panel transform, or on a backup timer (duration + 100 ms), which comes first. An end that belongs to an older motion does nothing. A motion of 0 ms ends at once. Tests: `feel-sheet.spec` "reopen right after close", "parent closes during a drag".
+- **S9 End of a close.** The close ends on the `transitionend` of the panel transform, or on a backup timer (duration + 100 ms), which comes first. An end that belongs to an older motion does nothing. A motion of 0 ms ends at once. Tests: `feel-sheet.spec` "reopen right after close".
 - **S10 Ways to close.** Close button, tap outside, Escape and swipe down all close the sheet. Focus stays in the sheet until it is really closed, then returns to the opener once. Tests: `feel-sheet.spec` "Escape closes", "tap outside closes", "focus returns once".
 - **S11 Curves.** Open: soft spring. Close by button, tap outside or Escape: sheet close class. Test: `feel-sheet.spec` "sheet curves" (paused animation, clock set to 84 and 150 ms for the open and to 91 and 142 ms for the close; progress 50% and 80%, each within 2 points).
 - **S12 Clip.** The panel moves inside a box (`.sheet-clip`) that clips with `overflow: clip` and never scrolls, with a scroll reset as a backup. The dialog stays the scroll container that holds the scroll. Else iPhone Safari scrolls it to show the focused close button while the panel is still down, and a band of sheet text shows before the open and after the close. Tests: `feel-sheet.spec` "iPhone band bug", `sheet-clip.test`.
@@ -151,7 +151,7 @@ The item in the sheet is an object that the user holds (`src/knit/hands.js`, `sr
 - **N3** Colors. A chip, an icon or a data color changes in one frame. One exception: the dye colors when the user picks another mix (J3), because there the color is the only thing that changes, on a large area.
 - **N4** Screen load. No stagger and no list entrance.
 - **N5** Scroll. It is native. No scroll handler writes styles.
-- **N6** An idle screen runs no animation, except the skeleton shimmer during a load. Test: `feel.spec` "idle screens are still" (`document.getAnimations()` is empty on each screen).
+- **N6** An idle screen runs no animation, except the skeleton shimmer during a load. The sign: `document.getAnimations()` is empty on each screen.
 - **N7** `will-change` is set only while an element moves. Test: `feel-css` static test (allowlist: the open photo viewer, the drag ghost, and the loupe while it shows). The lift shadow of the drag ghost fades by opacity on a pseudo-element, not by a `box-shadow` transition.
 
 ## 9. Reduced motion

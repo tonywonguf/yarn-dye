@@ -820,11 +820,11 @@
     "label": "exportText"
    },
    {
-    "at": "src/ui/ops.js:50",
+    "at": "src/ui/ops.js:51",
     "label": "importText"
    },
    {
-    "at": "src/ui/ops.js:55",
+    "at": "src/ui/ops.js:56",
     "label": "e"
    },
    {
@@ -832,39 +832,39 @@
     "label": "You are signed out. New colors stay on this phon"
    },
    {
-    "at": "src/ui/use-account.js:98",
+    "at": "src/ui/use-account.js:99",
     "label": "refused"
    },
    {
-    "at": "src/ui/use-account.js:109",
+    "at": "src/ui/use-account.js:110",
     "label": "Sign-in did not finish. Try again."
    },
    {
-    "at": "src/ui/use-account.js:113",
+    "at": "src/ui/use-account.js:114",
     "label": "Signed in as ${u.name || u.email}. Syncing your "
    },
    {
-    "at": "src/ui/use-account.js:155",
+    "at": "src/ui/use-account.js:156",
     "label": "Signed out. Your shelf and journal stay on this "
    },
    {
-    "at": "src/ui/use-account.js:164",
+    "at": "src/ui/use-account.js:165",
     "label": "Account and synced data deleted. This phone keep"
    },
    {
-    "at": "src/ui/use-account.js:168",
+    "at": "src/ui/use-account.js:169",
     "label": "Could not reach sign-in. Are you online?"
    },
    {
-    "at": "src/ui/use-backup.js:51",
+    "at": "src/ui/use-backup.js:53",
     "label": "Photo backup is on. ${done ? 'Your photos now al"
    },
    {
-    "at": "src/ui/use-backup.js:55",
+    "at": "src/ui/use-backup.js:57",
     "label": "Photo backup is off. The photos that are in it s"
    },
    {
-    "at": "src/ui/use-backup.js:71",
+    "at": "src/ui/use-backup.js:74",
     "label": "The photos in your private backup are deleted."
    }
   ]

@@ -73,7 +73,10 @@ describe('zip', () => {
     expect(() => readZip(new Uint8Array(30))).toThrow('not a zip');
     const z = makeZip([{ name: 'a', data: new Uint8Array([1, 2, 3]) }]);
     z[31] ^= 0xff; // flip a data byte
-    expect(() => readZip(z)).toThrow('checksum');
+    expect(readZip(z)[0].bad).toBe(true);
+    const far = makeZip([{ name: 'a', data: new Uint8Array([1]) }]);
+    new DataView(far.buffer).setUint32(far.length - 22 - 47 + 42, 0xfffffff0, true); // the place of the data is outside the file
+    expect(readZip(far)[0].bad).toBe(true);
     const z2 = makeZip([{ name: 'a', data: new Uint8Array([1]) }]);
     const dir = z2.length - 22 - 47;
     z2[dir] = 0;
@@ -247,6 +250,10 @@ describe('export and import', () => {
     expect(odd.files).toEqual([]);
     expect(odd.doc).toEqual({ journal: [], folders: [], shelf: null, yarn: [], colors: [], recipes: [], batches: [] });
   });
+  test('leaves out an entry with no color, as the load of the journal does', () => {
+    const z = buildExport({ ...state, journal: [...state.journal, { id: 'e2', hex: 'nope' }, { id: 'e3' }, { hex: '#FF6F61' }, null, 5] }, []);
+    expect(parseImport(z).doc.journal.map((e) => e.id)).toEqual(['e1']);
+  });
   test('colors round trip; an old export has none; a stale export does not replace a renamed color', () => {
     const sea = { id: 'k-1-aaaaaa', name: 'Sea Glass', lab: [71.42, -18.3, 4.11], tol: 3, conf: 'high', note: '', createdAt: '2026-12-20T16:00:00.000Z' };
     const z = buildExport({ ...state, colors: [sea, { id: 'bad' }] }, []);
@@ -289,6 +296,50 @@ describe('import on a phone with later work', () => {
     expect(importText({ shelf: 1, yarn: 1, colors: 1, recipes: 1, batches: 1 }, 0, 0)).toBe('Imported 1 jar, 1 yarn, 1 named color, 1 recipe and 1 lot.');
     expect(importText({}, 0, 2)).toBe('Nothing new in this file. 2 items on this phone stayed as they are.');
     expect(importText({}, 0, 0)).toBe('Everything in this file is on this phone already.');
+  });
+});
+
+describe('a damaged or made export', () => {
+  const state = { journal: [{ id: 'a', hex: '#112233' }], folders: [], shelf: [] };
+  const photo = (k, n = 50) => ({ key: k, type: 'image/webp', bytes: new Uint8Array(n).fill(7) });
+  test('one wrong bit in a photo loses that photo only', () => {
+    const z = buildExport(state, [photo('photo:a'), photo('photo:b')]);
+    z[z.findIndex((x, i) => x === 7 && z[i + 1] === 7 && z[i + 2] === 7)] ^= 1;
+    const { doc, files, damaged } = parseImport(z);
+    expect([doc.journal.map((e) => e.id), files.map((f) => f.key), damaged]).toEqual([['a'], ['photo:b'], 1]);
+    expect(importText({ journal: 1 }, 1, 0, 0, 1)).toBe('Imported 1 color and 1 image. 1 image in this file is damaged.');
+    expect(importText({}, 0, 0, 0, 2)).toBe('Nothing new is on this phone. 2 images in this file are damaged.');
+  });
+  test('one wrong bit in the journal says that the journal is damaged', () => {
+    const z = buildExport(state, []);
+    z[60] ^= 1;
+    expect(() => parseImport(z)).toThrow('The journal in this zip is damaged.');
+  });
+  test('entries that share their data cannot fill the memory', () => {
+    const files = [{ name: 'journal.json', data: new TextEncoder().encode('{"app":"yarn-dye","journal":[]}') }, { name: 'media/photo:0.webp', data: new Uint8Array(5000) }];
+    const z = makeZip([...files, ...[1, 2, 3].map((n) => ({ name: `media/photo:${n}.webp`, data: new Uint8Array() }))]);
+    const v = new DataView(z.buffer);
+    const entry = 46 + 'media/photo:0.webp'.length;
+    const first = z.length - 22 - 4 * entry;
+    for (const n of [1, 2, 3]) for (const at of [16, 20, 24, 42]) v.setUint32(first + n * entry + at, v.getUint32(first + at, true), true);
+    expect(() => parseImport(z)).toThrow('not a journal export');
+  });
+  test('a color that is not text does not come in, and does not stay in the storage', async () => {
+    const z = buildExport({ ...state, journal: [...state.journal, { id: 'n', hex: 123456 }] }, []);
+    expect(parseImport(z).doc.journal.map((e) => e.id)).toEqual(['a']);
+    const { createStore } = await import('../src/store.js');
+    const kept = { 'yd.v1.journal': JSON.stringify([{ id: 'a', hex: '#112233' }, { id: 'n', hex: 123456 }]) };
+    const store = createStore({ getItem: (k) => kept[k] ?? null, setItem: () => {}, removeItem: () => {} });
+    expect(store.loadJournal().map((e) => e.id)).toEqual(['a']);
+  });
+  test('the colors are in the journal before the first photo is stored', async () => {
+    const { importZip } = await import('../src/ui/ops.js');
+    const log = [];
+    const media = { get: async () => undefined, put: async (k) => log.push(k), usage: async () => ({}) };
+    const set = (name) => () => log.push(name);
+    const z = buildExport(state, [photo('photo:a')]);
+    await importZip({ media, cur: { journal: [], folders: [], shelf: [], yarn: [] }, setJournal: set('journal'), setShelf: set('shelf'), setToast: (t) => log.push(t.text), setStorage: () => {}, backupLater: () => {} }, new Blob([z]));
+    expect(log).toEqual(['journal', 'photo:a', 'Imported 1 color and 1 image.']);
   });
 });
 

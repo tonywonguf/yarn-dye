@@ -354,6 +354,11 @@ describe('sync', () => {
     await sync(db, p, T);
     expect(JSON.parse(row(db, 'a').data).note).toBe('mine');
   });
+  test('a color without a hex does not come in', () => {
+    const p = phone();
+    p.data.applyAnswer({ now: T, journal: [{ id: 'bad', t: T, data: { id: 'bad' } }, { id: 'a', t: T, data: ent('a') }] });
+    expect(p.ids()).toBe('a');
+  });
   test('an answer without a time corrects nothing', () => {
     const p = phone(mem(), 2 * 864e5);
     p.add('a');

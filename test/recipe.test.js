@@ -113,6 +113,25 @@ describe('notebook rounding rule', () => {
 });
 
 
+describe('a small pot in the notebook', () => {
+  const stock = (r) => r.channels.map((c) => [c.role, +c.stockG.toFixed(1)]);
+  test('at 1% depth a test skein of 10 g gets a tenth of the recipe for 100 g', () => {
+    for (const hex of ['#FF6F61', '#F3D3D6', '#6E7FD6', '#D8F1DB']) {
+      const big = recipe(hex);
+      const small = recipe(hex, { yarnG: 10 });
+      expect(small.channels.map((c) => c.role)).toEqual(big.channels.map((c) => c.role));
+      small.channels.forEach((c, i) => expect(c.dyeG).toBeCloseTo(big.channels[i].dyeG / 10, 9));
+    }
+    expect(stock(recipe('#FF6F61', { yarnG: 10 }))).toEqual([['magenta', 1.4], ['yellow', 1.6]]);
+  });
+  test('a low depth keeps its dyes too', () => {
+    expect(stock(recipe('#FF6F61', { dosPct: 0.1 }))).toEqual([['magenta', 1.4], ['yellow', 1.6]]);
+  });
+  test('no yarn gives no dye', () => {
+    expect(recipe('#FF6F61', { yarnG: 0 }).channels).toEqual([]);
+  });
+});
+
 describe('grey flag edges', () => {
   test('white is not grey adjusted', () => {
     expect(recipe('#FFFFFF').greyAdjusted).toBe(false);

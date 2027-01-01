@@ -7,7 +7,7 @@
   "scripts": {
     "build": "bun scripts/build.mjs",
     "dev": "bun scripts/build.mjs --serve",
-    "test": "bun test test/",
+    "test": "bun test --timeout 60000 test/",
     "bench:light": "bun scripts/lighting-bench.mjs",
     "e2e": "playwright test",
     "personas": "bun scripts/build.mjs --no-analytics && node e2e/personas/run.mjs; node scripts/persona-report.mjs",

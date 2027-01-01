@@ -196,7 +196,7 @@ export function ProfileScreen({ acct, profile, setProfile, quick, settings, setD
             <div class="set-row">
               <label for="sw-backup">
                 <b>Back up photos</b>
-                <span class="note">{!profile.backupOff ? (backing || (backup.busy && !backup.last) ? 'backing up…' : backup.last ? `backed up ${ago(backup.last)}` : 'on') : 'off: new photos stay on this phone'}</span>
+                <span class="note">{!profile.syncOn && !profile.backupOff ? 'waits until sync is on' : !profile.backupOff ? (backing || (backup.busy && !backup.last) ? 'backing up…' : backup.last ? `backed up ${ago(backup.last)}` : 'on') : 'off: new photos stay on this phone'}</span>
               </label>
               <Switch id="sw-backup" on={!profile.backupOff} onChange={onBackup} label="Back up photos" disabled={backup.wiping} />
             </div>

@@ -21,11 +21,11 @@ export function cleanReport(body) {
   if (!KINDS.includes(body.kind) || typeof body.message !== 'string' || !body.message.trim()) return null;
   return {
     kind: body.kind,
-    message: scrub(body.message, MESSAGE_MAX),
+    message: scrub(short(body.message, STACK_MAX), MESSAGE_MAX),
     stack: scrub(short(body.stack, STACK_MAX), STACK_MAX),
-    route: /^[a-z-]{0,20}$/.test(body.route) ? body.route : '',
+    route: /^[a-z-]{0,20}$/.test(short(body.route, 21)) ? short(body.route, 21) : '',
     version: short(body.version, 20),
-    ua: /^[A-Za-z]{1,10}( mobile)?$/.test(body.ua) ? body.ua : 'Other',
+    ua: /^[A-Za-z]{1,10}( mobile)?$/.test(short(body.ua, 20)) ? short(body.ua, 20) : 'Other',
   };
 }
 
@@ -47,7 +47,6 @@ export async function logError(db, report, client, now) {
     .prepare('insert into "error_log" ("at", "kind", "message", "stack", "route", "version", "ua", "client") values (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(now, report.kind, report.message, report.stack, report.route, report.version, report.ua, client)
     .run();
-  // Now and then, drop old rows.
-  if (now % 50 === 0) await db.prepare('delete from "error_log" where "at" < ?').bind(now - KEEP_MS).run();
+  await db.prepare('delete from "error_log" where "at" < ?').bind(now - KEEP_MS).run();
   return { status: 204, body: null };
 }

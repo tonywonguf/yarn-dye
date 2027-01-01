@@ -60,11 +60,13 @@ export function samplePatch(img, cx, cy, r) {
   return { lin, n, clippedFrac: n ? clipped / n : 0, spread };
 }
 
+const DARK = 1e-4; // under the darkest grey of a photo: a black card must not divide by zero
+
 // Bradford adaptation that maps the source white (XYZ) to D65 white with luminance targetY.
 export function adaptationMatrix(srcWhiteXyz, targetY = CARD_Y) {
   const src = mul(BRADFORD, srcWhiteXyz);
   const dst = mul(BRADFORD, D65.map((v) => v * targetY));
-  const k = dst.map((d, i) => d / src[i]);
+  const k = dst.map((d, i) => d / Math.max(src[i], DARK));
   const scaled = BRADFORD.map((row, i) => row.map((v) => v * k[i]));
   // M = Binv * diag(k) * B
   return BRADFORD_INV.map((row) => [0, 1, 2].map((j) => row[0] * scaled[0][j] + row[1] * scaled[1][j] + row[2] * scaled[2][j]));
@@ -117,6 +119,10 @@ export function correctWithEstimate(sampleLin, est) {
   return correctLinear(sampleLin, M);
 }
 
+// Most yarns in the light of a white card stay under this share of the card, also with the noise of a photo.
+// A very bright blue, cyan or violet can pass it in one channel (#1E90FF: up to 1.5).
+const OVER_CARD = 1.15;
+
 // Confidence for the screen. Error figures come from the synthetic bench (scripts/lighting-bench.mjs).
 export function confidence({ card, sample }) {
   const reasons = [];
@@ -128,6 +134,10 @@ export function confidence({ card, sample }) {
   if (card.clippedFrac > 0.2) {
     score -= 2;
     reasons.push('The white card is too bright. Dim the light or step back.');
+  }
+  if (sample?.lin && sample.lin.some((v, k) => v > card.lin[k] * OVER_CARD)) {
+    score -= 2;
+    reasons.push('The yarn is brighter than the card. Put the card in the same light.');
   }
   if (cardY < 0.04) {
     score -= 1;

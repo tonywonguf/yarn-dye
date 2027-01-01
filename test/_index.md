@@ -4,6 +4,7 @@
 - `account.test.js` What the answers of the server mean for the account (src/account.js).
 - `actions.test.js` Each change of their lists (src/actions) on the real data store: what it writes, what it
 - `app-css.js` All app styles as one text, in the order of the imports in src/ui/app.css.
+- `auth-rows.test.js` What a sign-in leaves in the database: the real auth route with a mock provider, and the real migrations.
 - `backup-off.test.js` Photo backup off and the delete of the backed-up photos: the hook of the app
 - `backup.test.js` Minimal D1 API over bun:sqlite with the real photo migration. It keeps the D1 limits that matter
 - `batch.test.js` Component tests for batches of named colors (src/batch.js).

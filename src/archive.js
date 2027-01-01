@@ -1,5 +1,5 @@
 // Export and import of the whole journal as one zip: journal.json plus every photo and crop.
-import { migrateJournal } from './colorway.js';
+import { isEntry, migrateJournal } from './colorway.js';
 import { cleanFolders } from './binclean.js';
 import { makeZip, readZip } from './zip.js';
 import { cleanColors } from './owncolor.js';
@@ -18,29 +18,32 @@ export function buildExport({ journal, folders, shelf, yarn = [], colors = [], r
   return makeZip([{ name: 'journal.json', data: enc.encode(JSON.stringify(doc, null, 1)) }, ...files.map((f) => ({ name: `media/${f.key}.${ext(f.type)}`, data: f.bytes }))]);
 }
 
-// Returns { doc, files } or throws with a short message for them.
+// Returns { doc, files, damaged } or throws with a short message for them. damaged: the images that do not open.
 export function parseImport(u8) {
   let entries;
   try {
     entries = readZip(u8);
   } catch {
-    throw new Error('This file is not a journal export.');
+    throw new Error('This file is not a journal export, or a part of it is missing.');
   }
   const j = entries.find((f) => f.name === 'journal.json');
   if (!j) throw new Error('This zip has no journal.json.');
   let doc;
   try {
-    doc = JSON.parse(dec.decode(j.data));
+    doc = j.bad ? null : JSON.parse(dec.decode(j.data));
   } catch {
-    throw new Error('The journal in this zip is damaged.');
+    j.bad = true;
   }
+  if (j.bad) throw new Error('The journal in this zip is damaged.');
   if (!doc || doc.app !== 'yarn-dye' || !Array.isArray(doc.journal)) throw new Error('This file is not a journal export.');
   const files = [];
+  let damaged = 0;
   for (const f of entries) {
     const m = KEY.exec(f.name);
-    if (m) files.push({ key: m[1], type: typeOf(f.name), bytes: f.data });
+    if (m && f.bad) damaged += 1;
+    else if (m) files.push({ key: m[1], type: typeOf(f.name), bytes: f.data });
   }
-  return { doc: { journal: migrateJournal(doc.journal), folders: cleanFolders(doc.folders), shelf: Array.isArray(doc.shelf) ? doc.shelf : null, yarn: Array.isArray(doc.yarn) ? doc.yarn : [], colors: cleanColors(doc.colors), recipes: cleanRecipes(doc.recipes), batches: cleanBatches(doc.batches) }, files };
+  return { doc: { journal: migrateJournal(doc.journal.filter(isEntry)), folders: cleanFolders(doc.folders), shelf: Array.isArray(doc.shelf) ? doc.shelf : null, yarn: Array.isArray(doc.yarn) ? doc.yarn : [], colors: cleanColors(doc.colors), recipes: cleanRecipes(doc.recipes), batches: cleanBatches(doc.batches) }, files, damaged };
 }
 
 const WORDS = {
@@ -85,18 +88,19 @@ export function mergeImport(cur, doc, firstShelf = []) {
 }
 
 // What the import did, in one or two sentences.
-// lost: the images that this phone did not store.
-export function importText(added, images, kept, lost = 0) {
+// lost: the images that this phone did not store. damaged: the images that do not open.
+export function importText(added, images, kept, lost = 0, damaged = 0) {
   const parts = Object.entries({ ...WORDS, images: ['image', 'images'] })
     .map(([k, w]) => [k === 'images' ? images : added[k], w])
     .filter(([n]) => n > 0)
     .map(([n, [one, more]]) => `${n} ${n === 1 ? one : more}`);
   const stayed = kept ? ` ${kept} ${kept === 1 ? 'item on this phone stayed as it is' : 'items on this phone stayed as they are'}.` : '';
   const missed = lost ? ` This phone did not store ${lost} ${lost === 1 ? 'image' : 'images'}. Make room on it, then import this file again.` : '';
-  if (!parts.length && lost) return `Nothing new is on this phone.${stayed}${missed}`;
+  const bad = damaged ? ` ${damaged} ${damaged === 1 ? 'image in this file is' : 'images in this file are'} damaged.` : '';
+  if (!parts.length && (lost || damaged)) return `Nothing new is on this phone.${stayed}${missed}${bad}`;
   if (!parts.length) return kept ? `Nothing new in this file.${stayed}` : 'Everything in this file is on this phone already.';
   const last = parts.pop();
-  return `Imported ${parts.length ? `${parts.join(', ')} and ${last}` : last}.${stayed}${missed}`;
+  return `Imported ${parts.length ? `${parts.join(', ')} and ${last}` : last}.${stayed}${missed}${bad}`;
 }
 
 // What is in the export. gone: the images that did not open, or null when the photo store itself did not open.
