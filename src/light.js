@@ -60,11 +60,13 @@ export function samplePatch(img, cx, cy, r) {
   return { lin, n, clippedFrac: n ? clipped / n : 0, spread };
 }
 
+const DARK = 1e-4; // under the darkest grey of a photo: a black card must not divide by zero
+
 // Bradford adaptation that maps the source white (XYZ) to D65 white with luminance targetY.
 export function adaptationMatrix(srcWhiteXyz, targetY = CARD_Y) {
   const src = mul(BRADFORD, srcWhiteXyz);
   const dst = mul(BRADFORD, D65.map((v) => v * targetY));
-  const k = dst.map((d, i) => d / src[i]);
+  const k = dst.map((d, i) => d / Math.max(src[i], DARK));
   const scaled = BRADFORD.map((row, i) => row.map((v) => v * k[i]));
   // M = Binv * diag(k) * B
   return BRADFORD_INV.map((row) => [0, 1, 2].map((j) => row[0] * scaled[0][j] + row[1] * scaled[1][j] + row[2] * scaled[2][j]));

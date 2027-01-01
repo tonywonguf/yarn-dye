@@ -107,6 +107,20 @@ describe('no card estimate', () => {
   });
 });
 
+describe('a black card or a black photo', () => {
+  const ok = (lin) => expect(toHex(fromLinear(lin))).toMatch(/^#[0-9A-F]{6}$/);
+  test('a tap on black as the card still gives a color, with low confidence', () => {
+    const black = L.samplePatch(img(9, 9, () => [0, 0, 0]), 4, 4, 3);
+    for (const yarn of [[0.3, 0.4, 0.2], [0, 0, 0]]) ok(L.correctWithCard(yarn, black.lin));
+    ok(L.correctWithCard([0.3, 0.4, 0.2], [0.3, 0, 0]));
+    expect(L.confidence({ card: black }).level).toBe('low');
+  });
+  test('a photo with the lens covered gives black', () => {
+    const est = L.estimateIlluminant(img(8, 8, () => [0, 0, 0]), 1);
+    expect(toHex(fromLinear(L.correctWithEstimate([0, 0, 0], est)))).toBe('#000000');
+  });
+});
+
 describe('confidence', () => {
   const good = { lin: [0.6, 0.55, 0.5], clippedFrac: 0, spread: 0.02 };
   test('no card is approximate', () => {
