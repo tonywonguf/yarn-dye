@@ -39,8 +39,9 @@ export function deSentence(dE) {
   return `${cap} from your target. Dye a small test skein first.`;
 }
 
-// A typed amount: accepts "1.5" and "1,5". Returns null when it is not a number above 0.
+// A typed amount: accepts "1.5" and "1,5". Returns null when it is not a number above 0, and for "1,000", which can be 1 or 1000.
 export function parseAmount(text, max = Infinity) {
+  if (/^\s*0*[1-9]\d*,\d{3}\s*$/.test(text)) return null;
   const t = String(text).trim().replace(',', '.');
   if (!/^\d+(\.\d*)?$|^\.\d+$/.test(t)) return null;
   const n = Number(t);

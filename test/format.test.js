@@ -93,6 +93,9 @@ describe('amount parsing', () => {
   test('a number above the highest one of the field is not taken', () => {
     expect([parseAmount('20', 20), parseAmount('20.01', 20), parseAmount('25', 20), parseAmount('25'), parseAmount('0', 20)]).toEqual([20, null, null, 25, null]);
   });
+  test('a comma before three digits is not read as a decimal sign', () => {
+    expect(['1,000', '12,500', '0,125', '1,25', '1.125'].map((v) => parseAmount(v))).toEqual([null, null, 0.125, 1.25, 1.125]);
+  });
   test('rejects empty, zero, negative, junk', () => {
     for (const v of ['', ' ', '0', '-1', 'abc', '1.2.3', '1,2,3', 'Infinity', '1e999']) expect(parseAmount(v)).toBeNull();
   });
