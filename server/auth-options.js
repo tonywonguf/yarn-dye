@@ -5,6 +5,8 @@ export const SITES = ['https://yarn-dye.example', 'https://www.yarn-dye.example'
 import { deleteAll } from './backup.js';
 import { allowedList, mayCreate } from './allow.js';
 
+const noIdToken = async () => ({ data: { idToken: null } });
+
 export function authOptions({ db, env = {}, origin, photos }) {
   const dev = !!env.DEV_ORIGIN;
   const trusted = dev ? [...SITES, env.DEV_ORIGIN] : SITES;
@@ -23,7 +25,11 @@ export function authOptions({ db, env = {}, origin, photos }) {
       : {},
     session: { expiresIn: 60 * 60 * 24 * 60, updateAge: 60 * 60 * 24 },
     // Every way to a new account goes through this. false: no user row, no session.
-    databaseHooks: { user: { create: { before: async (user) => (mayCreate(user, allowed) ? undefined : false) } } },
+    databaseHooks: {
+      user: { create: { before: async (user) => (mayCreate(user, allowed) ? undefined : false) } },
+      // encryptOAuthTokens does not include the ID token, which has the name and the email. The app does not use it.
+      account: { create: { before: noIdToken }, update: { before: noIdToken } },
+    },
     user: {
       deleteUser: {
         enabled: true,

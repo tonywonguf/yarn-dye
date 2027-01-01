@@ -10,12 +10,14 @@ export function d1(users = []) {
   for (const u of users) db.query(`insert into "user" (id, name, email, emailVerified, createdAt, updatedAt) values (?, ?, ?, 1, 0, 0)`).run(u, u, u + '@x');
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a),
-    run: async () => db.query(sql).run(...args),
-    all: async () => ({ results: db.query(sql).all(...args) }),
+    run: async () => ({ success: true, meta: { changes: db.query(sql).run(...args).changes } }),
+    all: async () => ({ success: true, results: db.query(sql).all(...args), meta: {} }),
+    first: async () => db.query(sql).get(...args) ?? null,
   });
   return {
     raw: db,
     prepare: (sql) => stmt(sql),
+    exec: async (sql) => db.exec(sql),
     batch: async (list) => {
       if (!list.length) throw new Error('D1 batch needs at least one statement');
       db.transaction(() => list.forEach((s) => s.run()))();
