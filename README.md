@@ -10,7 +10,7 @@ yarn-dye is a phone web app for people who dye yarn by hand. You take a photo of
 2. You tap the yarn. The app shows the color and its name.
 3. You tap "Get the recipe". The recipe card gives the grams of stock solution for each dye, the color that you can expect, and a warning when the match is weak.
 
-The app saves the color in a journal. You can put colors in bins, mix them in a colorway, log a batch, and see a knitted item in the color. Everything operates without an account and without a connection. Without an account, the photos stay on the phone.
+The app saves the color in a journal. You can put colors in bins, mix them in a colorway, log a batch, and see a knitted item in the color. Everything operates without an account, and then the photos stay on the phone. After the first visit, it also operates offline. Open the knitted item one time with a connection first.
 
 ## Run it
 
@@ -22,18 +22,18 @@ npm test
 npm run dev
 ```
 
-The last command builds the app and serves it at http://localhost:4173. The camera operates only on `localhost` or on a site with HTTPS. To put the app on a server, run `npm run build` and copy the folder `dist/` to a static host.
+The last command builds and serves the app at http://localhost:4173. The camera operates only on `localhost` or on a site with HTTPS. For a server, run `npm run build` and serve `dist/` as the root of a static site.
 
-`npx playwright install chromium webkit` installs the browsers for the tests in a browser. `npm run e2e` runs these tests. The full run takes 20 minutes or more. The test "cheap to drag" measures very small movements, and it fails in about one of seven runs. If it fails, run it again.
+`npx playwright install --with-deps chromium webkit` installs the browsers for `npm run e2e`, the browser tests. The full run takes 20 minutes or more. The test "cheap to drag" measures very small movements and fails in about one run in seven. Then run it again.
 
 ## Sign-in and sync
 
-Sign-in is optional, and it is off in a static copy. It uses Cloudflare Pages Functions with two D1 databases and Google sign-in.
+Sign-in is optional. It does not operate in a static copy. It uses Cloudflare Pages Functions with two D1 databases and Google sign-in.
 
 1. Make two D1 databases and write their ids in `wrangler.toml`.
 2. Make the tables: `npx wrangler d1 migrations apply yarn-dye --remote` and `npx wrangler d1 migrations apply yarn-dye-photos --remote`.
 3. Write the address of your site in `SITES` in `server/auth-options.js`.
-4. Set the secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BETTER_AUTH_SECRET` and `ALLOWED_EMAILS` on your Pages project. Only the addresses in `ALLOWED_EMAILS` can make an account.
+4. Make a Pages project and set its secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BETTER_AUTH_SECRET` and `ALLOWED_EMAILS`. Only the addresses in `ALLOWED_EMAILS` can make an account.
 5. In the Google Cloud console, add `https://YOUR-SITE/api/auth/callback/google` as a redirect address of your OAuth client.
 6. Build the app and send it with its functions: `npm run build`, then `npx wrangler pages deploy dist`.
 
@@ -62,7 +62,7 @@ When a person signs in, the app also puts a copy of the photos in the second dat
 | `test/`, `e2e/` | component tests with Bun, and browser tests with Playwright |
 | `tla/` | a TLA+ model of the sync |
 
-`DESIGN.md` has the rules for the look. `FEEL.md` has the numbers for response and motion, and the test that proves each one.
+`DESIGN.md` has the rules for the look. `FEEL.md` has the numbers for response and motion, and tests for most of them.
 
 ## License
 
