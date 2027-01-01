@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import * as L from '../src/light.js';
 import { D65, linearToXyz, srgbToLinear, toHex, fromLinear } from '../src/color.js';
-import { runBench } from '../bench/lighting.js';
+import { patchImage, rng, runBench } from '../bench/lighting.js';
+import { ILLUMINANTS, WL, cameraLinear, fitSpectrum } from '../bench/spectral.js';
 
 function img(w, h, fn) {
   const data = new Uint8ClampedArray(w * h * 4);
@@ -135,6 +136,25 @@ describe('confidence', () => {
   });
   test('a clipped card is low', () => {
     expect(L.confidence({ card: { ...good, clippedFrac: 0.5 } }).level).toBe('low');
+  });
+  test('a yarn that is brighter than the card is low: the correction cuts its color', () => {
+    const grey = (v) => [v, v, v].map((x) => srgbToLinear(x / 255));
+    const at = (card, yarn) => L.confidence({ card: { ...good, lin: grey(card) }, sample: { lin: yarn.map((x) => srgbToLinear(x / 255)), clippedFrac: 0, spread: 0 } });
+    const pink = [230, 150, 170];
+    const cream = [240, 225, 200];
+    expect(at(140, pink)).toMatchObject({ level: 'low', reasons: ['The yarn is brighter than the card. Put the card in the same light.'] });
+    expect(at(215, cream).level).toBe('low');
+    expect([at(243, pink), at(243, cream), at(230, cream), at(243, [249, 249, 249]), at(243, [249, 249, 0])].map((c) => c.level)).toEqual(Array(5).fill('high'));
+  });
+  test('a bright yarn next to a white card in the same light is high', () => {
+    const rand = rng(7);
+    const white = WL.map(() => 0.88);
+    for (const name of ['neutral 4000K', 'sun 5000K', 'tri-band fluorescent']) {
+      const exposure = 0.7 / Math.max(...cameraLinear(white, ILLUMINANTS[name], 1));
+      const at = (r) => L.samplePatch(patchImage(cameraLinear(r, ILLUMINANTS[name], exposure), rand), 7, 7, 7);
+      const { level } = L.confidence({ card: at(white), sample: at(fitSpectrum('#FF6F61').refl) });
+      expect([name, level]).toEqual([name, 'high']);
+    }
   });
   test('each problem lowers one step', () => {
     expect(L.confidence({ card: { ...good, lin: [0.03, 0.03, 0.03] } }).level).toBe('medium');

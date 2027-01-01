@@ -119,6 +119,10 @@ export function correctWithEstimate(sampleLin, est) {
   return correctLinear(sampleLin, M);
 }
 
+// Most yarns in the light of a white card stay under this share of the card, also with the noise of a photo.
+// A very bright blue, cyan or violet can pass it in one channel (#1E90FF: up to 1.5).
+const OVER_CARD = 1.15;
+
 // Confidence for the screen. Error figures come from the synthetic bench (scripts/lighting-bench.mjs).
 export function confidence({ card, sample }) {
   const reasons = [];
@@ -130,6 +134,10 @@ export function confidence({ card, sample }) {
   if (card.clippedFrac > 0.2) {
     score -= 2;
     reasons.push('The white card is too bright. Dim the light or step back.');
+  }
+  if (sample?.lin && sample.lin.some((v, k) => v > card.lin[k] * OVER_CARD)) {
+    score -= 2;
+    reasons.push('The yarn is brighter than the card. Put the card in the same light.');
   }
   if (cardY < 0.04) {
     score -= 1;
