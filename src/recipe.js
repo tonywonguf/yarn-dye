@@ -6,7 +6,8 @@
 //  5. dye grams = yarn g x DOS x strength, split by the shares; stock grams = dye g / stock %
 //
 // "notebook" rounding is the rule of a calculation by hand: each dye percent is cut down to a whole
-// percent (C, M, Y, K, dye load, strength), and dye grams are rounded to 0.01 g.
+// percent (C, M, Y, K, dye load, strength), and dye grams are rounded to 0.01 g for each 1 g of full dye.
+// A pot with less than 1 g of full dye has a smaller step, so a test skein keeps all its dyes.
 // Example: #FF6F61 has Y 61.96 -> 61 and load 30.98 -> 30, so L reads as 70.
 // "precise" keeps full precision everywhere.
 import { parseHex, rgbToCmyk, rgbToHsl } from './color.js';
@@ -31,6 +32,7 @@ export function recipe(hexOrRgb, opts = {}) {
   const strengthPct = nb ? floorPct((loadPct * sPct) / 100) : (loadPct * sPct) / 100;
   const total = cmyk.reduce((a, b) => a + b, 0);
   const totalDyeG = (yarnG * dosPct) / 100;
+  const small = Math.min(1, totalDyeG) || 1;
   const stockFactor = stockPct > 0 ? 100 / stockPct : 0;
 
   const channels = ROLES.map((role, i) => {
@@ -39,7 +41,7 @@ export function recipe(hexOrRgb, opts = {}) {
     // k: their factor per dye role for one yarn base (src/recipes.js), applied before the rounding.
     const f = k && typeof k[role] === 'number' ? k[role] : 1;
     let dyeG = totalDyeG * (pct / 100) * share * f;
-    if (nb) dyeG = round2(dyeG);
+    if (nb) dyeG = round2(dyeG / small) * small;
     return { role, value: cmyk[i], share, dyeG, stockG: dyeG * stockFactor };
   }).filter((c) => c.dyeG > 0);
 
