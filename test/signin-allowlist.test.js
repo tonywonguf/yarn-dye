@@ -119,6 +119,10 @@ describe('handlers', () => {
     const put = await backup({ env, request: req('/api/backup/photo:a', 'PUT', c, new Uint8Array([1, 2]), 'image/webp'), params: { key: ['photo:a'] } });
     expect(put.status).toBe(201);
   });
+  test('a backup key that is not a correct web address part is refused', async () => {
+    const c = signedIn('one@example.test');
+    for (const method of ['GET', 'DELETE']) expect((await backup({ env, request: req('/api/backup/%25', method, c), params: { key: ['%'] } })).status).toBe(400);
+  });
   test('a signed-in account that is not listed stores and reads nothing', async () => {
     const c = signedIn('stranger@example.test');
     expect((await sync({ env, request: req('/api/sync', 'POST', c, jar) })).status).toBe(403);
