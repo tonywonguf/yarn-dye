@@ -50,7 +50,7 @@ export function useBackup({ cur, setProfile, setToast, syncNow, canRemove }) {
       const r = await now();
       if (cur.current.profile.backupOff) return; // the user turned it off again during the run
       const done = r && r.ok && !r.failed;
-      setToast({ text: `Photo backup is on. ${done ? 'Your photos now also live in your private backup.' : 'Some photos are not in it yet. The app tries again later.'}` });
+      setToast({ text: `Photo backup is on. ${done ? 'Your photos now also live in your private backup.' : !cur.current.profile.syncOn ? 'It starts when sync is on.' : 'Some photos are not in it yet. The app tries again later.'}` });
     } else {
       // Off sends nothing more and deletes nothing: the backup can have photos that no phone has now.
       setProfile({ ...cur.current.profile, backupOff: true });

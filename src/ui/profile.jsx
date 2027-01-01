@@ -85,7 +85,6 @@ export function ProfileScreen({ acct, profile, setProfile, quick, settings, setD
   const late = useLate(busy);
   const syncing = useLate(sync.busy); // each change starts a sync, and most of them take less than a blink
   const backing = useLate(backup.busy);
-  const backsUp = profile.syncOn && !profile.backupOff;
   const deleteData = async () => {
     const r = await onDelete();
     if (r === 'fresh') return 'For safety, sign out, sign in again, then delete.';
@@ -197,17 +196,17 @@ export function ProfileScreen({ acct, profile, setProfile, quick, settings, setD
             <div class="set-row">
               <label for="sw-backup">
                 <b>Back up photos</b>
-                <span class="note">{!profile.syncOn ? 'off while sync is off' : !profile.backupOff ? (backing || (backup.busy && !backup.last) ? 'backing up…' : backup.last ? `backed up ${ago(backup.last)}` : 'on') : 'off: new photos stay on this phone'}</span>
+                <span class="note">{!profile.syncOn && !profile.backupOff ? 'waits until sync is on' : !profile.backupOff ? (backing || (backup.busy && !backup.last) ? 'backing up…' : backup.last ? `backed up ${ago(backup.last)}` : 'on') : 'off: new photos stay on this phone'}</span>
               </label>
-              <Switch id="sw-backup" on={backsUp} onChange={onBackup} label="Back up photos" disabled={backup.wiping || !profile.syncOn} />
+              <Switch id="sw-backup" on={!profile.backupOff} onChange={onBackup} label="Back up photos" disabled={backup.wiping} />
             </div>
           )}
-          {backup.available && backsUp && backupNote(backup) && (
+          {backup.available && !profile.backupOff && backupNote(backup) && (
             <p class="note" data-testid="backup-note" role="status">
               {backupNote(backup)}
             </p>
           )}
-          {backup.available && !backsUp && (
+          {backup.available && profile.backupOff && (
             <AskDelete job="wipe" label="Delete the backed-up photos" keep="Keep them" yes="Yes, delete them" ask={onAskWipe} remove={onWipe} busy={busy} run={run} />
           )}
         </Sketch>

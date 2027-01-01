@@ -150,15 +150,15 @@
   "id": "fold:yp-fold",
   "kind": "fold",
   "component": "fold",
-  "at": "src/ui/profile.jsx:109",
+  "at": "src/ui/profile.jsx:108",
   "open": "aria-expanded",
   "triggers": [
    {
-    "at": "src/ui/profile.jsx:109",
+    "at": "src/ui/profile.jsx:108",
     "label": "Close the yarn color picker"
    },
    {
-    "at": "src/ui/profile.jsx:144",
+    "at": "src/ui/profile.jsx:143",
     "label": "color-row"
    }
   ]
@@ -200,7 +200,7 @@
     "label": ""
    },
    {
-    "at": "src/ui/profile.jsx:156",
+    "at": "src/ui/profile.jsx:155",
     "label": ""
    }
   ]
@@ -254,7 +254,7 @@
     "label": ""
    },
    {
-    "at": "src/ui/profile.jsx:256",
+    "at": "src/ui/profile.jsx:255",
     "label": "Guide: pictures and words"
    }
   ]
@@ -514,19 +514,19 @@
     "label": "colorway: "
    },
    {
-    "at": "src/ui/profile.jsx:168",
+    "at": "src/ui/profile.jsx:167",
     "label": "yarn: "
    },
    {
-    "at": "src/ui/profile.jsx:169",
+    "at": "src/ui/profile.jsx:168",
     "label": "dos: Rounding"
    },
    {
-    "at": "src/ui/profile.jsx:170",
+    "at": "src/ui/profile.jsx:169",
     "label": "stock: Rounding"
    },
    {
-    "at": "src/ui/profile.jsx:179",
+    "at": "src/ui/profile.jsx:178",
     "label": "rounding: "
    },
    {

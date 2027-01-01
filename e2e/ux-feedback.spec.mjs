@@ -305,6 +305,22 @@ test.describe('the photo backup stops at each time', () => {
     await expect(sw).toBeEnabled();
   });
 
+  test('with sync off, the backup waits, and the user can still delete the backed-up photos', async ({ page, context }) => {
+    const { srv, sw } = await backing(page, context);
+    srv.answer();
+    await expect.poll(() => srv.files.size).toBeGreaterThan(0);
+    await page.getByRole('switch', { name: 'Sync with my account' }).click();
+    await expect(page.getByText('waits until sync is on')).toBeVisible();
+    await expect(sw).toHaveAttribute('aria-checked', 'true');
+    await sw.click();
+    await btn(page, 'Delete the backed-up photos').click();
+    await expect(btn(page, 'Yes, delete them')).toBeVisible();
+    await page.waitForTimeout(600); // src/ui/use-busy.js: a second tap in this time is a double tap
+    await btn(page, 'Yes, delete them').click();
+    await expect.poll(() => srv.files.size).toBe(0);
+    await expect(sw).toHaveAttribute('aria-checked', 'false');
+  });
+
   test('the backed-up photos go away only after the question, which names what this phone does not have', async ({ page, context }) => {
     const { srv, sw } = await backing(page, context);
     const del = btn(page, 'Delete the backed-up photos');

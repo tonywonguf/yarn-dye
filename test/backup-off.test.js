@@ -73,6 +73,11 @@ test('no photo goes up while sync is off: its color is not on the server, so ano
   while (!srv.files.size) await Bun.sleep(1);
   expect([...srv.files.keys()]).toEqual(['photo:a']);
 });
+test('on while sync is off: the message says that the backup waits', async () => {
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], off: true, syncOn: false });
+  await p.backup.setOn(true);
+  expect([p.on(), srv.log, p.says]).toEqual([true, [], [{ text: 'Photo backup is on. It starts when sync is on.' }]]);
+});
 test('photos that are deleted while sync is off stay deleted', async () => {
   srv.files = new Map([['photo:a', 'x']]);
   const p = await phone({ here: ['photo:a'], journal: [color('a')], syncOn: false });
