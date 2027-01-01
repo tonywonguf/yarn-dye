@@ -90,7 +90,7 @@ describe('error log, server limits', () => {
     expect((await logError(db, good, 'c1', t0 + WINDOW_MS)).status).toBe(204);
     // A row exactly KEEP_MS old stays; older rows go.
     const db2 = d1();
-    const now = 3_000_000_000_000; // a multiple of 50
+    const now = 3_000_000_000_000;
     await logError(db2, good, 'old', now - KEEP_MS - 1);
     await logError(db2, good, 'edge', now - KEEP_MS);
     await logError(db2, good, 'new', now);

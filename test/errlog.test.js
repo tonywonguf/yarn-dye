@@ -162,6 +162,11 @@ describe("error log, server", () => {
       "Other",
     );
     expect(cleanReport({ ...good, stack: 7 }).stack).toBe("");
+    for (const v of [undefined, null, 5])
+      expect(cleanReport({ ...good, route: v, ua: v })).toMatchObject({
+        route: "",
+        ua: "Other",
+      });
     expect(
       cleanReport({ ...good, version: "v".repeat(50) }).version.length,
     ).toBe(20);
@@ -232,11 +237,11 @@ describe("error log, server", () => {
       client: "c2",
     });
   });
-  test("old rows are dropped now and then", async () => {
+  test("each report drops the old rows", async () => {
     const db = d1();
     const old = 1_000_000_000_000;
     await logError(db, good, "c1", old + 1);
-    const now = old + KEEP_MS + 50 * 1000; // a multiple of 50
+    const now = old + KEEP_MS + 50 * 1000 + 7;
     await logError(db, good, "c2", now);
     expect(
       db.raw
