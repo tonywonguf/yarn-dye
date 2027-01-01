@@ -35,9 +35,7 @@ export async function exportZip({ media, cur, setToast }) {
 }
 export async function importZip({ media, cur, setFolders, setJournal, setShelf, setYarn, setColors, setRecipes, setBatches, setToast, setStorage, backupLater }, f) {
   try {
-    const { doc, files } = parseImport(new Uint8Array(await f.arrayBuffer()));
-    const { images, lost, error } = await writeFiles(media, files);
-    if (error) saveFailed('import photo', error);
+    const { doc, files, damaged } = parseImport(new Uint8Array(await f.arrayBuffer()));
     const clean = (list, one) => (list || []).map(one).filter(Boolean);
     const { next, added, kept } = mergeImport(cur, { ...doc, shelf: clean(doc.shelf, cleanJar), yarn: clean(doc.yarn, cleanYarn) }, defaultShelf());
     if (next.folders) setFolders(next.folders);
@@ -47,7 +45,10 @@ export async function importZip({ media, cur, setFolders, setJournal, setShelf, 
     if (next.colors) setColors(next.colors);
     if (next.recipes) setRecipes(next.recipes);
     if (next.batches) setBatches(next.batches);
-    setToast({ text: importText(added, images, kept, lost), ms: 6000, fail: lost > 0 });
+    // After the lists: a second tab that starts now deletes the photos that no color uses.
+    const { images, lost, error } = await writeFiles(media, files);
+    if (error) saveFailed('import photo', error);
+    setToast({ text: importText(added, images, kept, lost, damaged), ms: 6000, fail: lost + damaged > 0 });
     setStorage(null);
     media.usage().then((u) => setStorage((s) => ({ ...u, persisted: s ? s.persisted : null }))).catch(() => {});
     backupLater();

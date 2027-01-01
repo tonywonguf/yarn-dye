@@ -3,7 +3,7 @@ import { DEFAULT_SHELF } from './data/default-shelf.js';
 import { parseHex, toHex } from './color.js';
 import { ROLES } from './recipe.js';
 import { cleanYarn } from './yarn.js';
-import { migrateEntry } from './colorway.js';
+import { isEntry, migrateEntry } from './colorway.js';
 import { cleanColors } from './owncolor.js';
 import { cleanRecipes } from './recipes.js';
 import { cleanBatches } from './batch.js';
@@ -96,7 +96,7 @@ export function createStore(storage = globalThis.localStorage, tab = Math.random
     loadJournal() {
       const v = read(storage, KEY.journal, []);
       // Old entries gain a solid colorway (src/colorway.js); every other field stays.
-      return Array.isArray(v) ? v.filter((e) => e && parseHex(e.hex) && typeof e.id === 'string').map(migrateEntry) : [];
+      return Array.isArray(v) ? v.filter(isEntry).map(migrateEntry) : [];
     },
     saveJournal(list) {
       return write(storage, KEY.journal, list);

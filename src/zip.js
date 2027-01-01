@@ -68,7 +68,7 @@ export function makeZip(files) {
   return out;
 }
 
-// Reads zips written by makeZip (stored entries). Throws on anything else or a bad checksum.
+// Reads zips written by makeZip (stored entries). Throws on anything else. An entry with a bad checksum has `bad`.
 export function readZip(u8) {
   const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
   let eocd = -1;
@@ -80,6 +80,7 @@ export function readZip(u8) {
   const count = v.getUint16(eocd + 10, true);
   let p = v.getUint32(eocd + 16, true);
   const files = [];
+  let total = 0;
   for (let n = 0; n < count; n++) {
     if (v.getUint32(p, true) !== 0x02014b50) throw new Error('bad zip directory');
     const method = v.getUint16(p + 10, true);
@@ -91,12 +92,11 @@ export function readZip(u8) {
     const at = v.getUint32(p + 42, true);
     const name = dec.decode(u8.subarray(p + 46, p + 46 + nameLen));
     if (method !== 0) throw new Error('compressed zip entries are not supported');
-    const lName = v.getUint16(at + 26, true);
-    const lExtra = v.getUint16(at + 28, true);
-    const start = at + 30 + lName + lExtra;
+    total += size;
+    if (total > u8.length) throw new Error('bad zip sizes');
+    const start = at + 30 <= u8.length ? at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true) : u8.length;
     const data = u8.slice(start, start + size);
-    if (crc32(data) !== crc) throw new Error('zip checksum does not match: ' + name);
-    files.push({ name, data });
+    files.push({ name, data, bad: crc32(data) !== crc });
     p += 46 + nameLen + extra + comment;
   }
   return files;

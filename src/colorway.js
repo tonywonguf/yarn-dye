@@ -75,6 +75,9 @@ export function colorwayOf(entry) {
   return { style: STYLE_BY_ID.has(cw.style) ? cw.style : 'solid', parts: parts.map((p, i) => ({ ...p, share: shares[i] })) };
 }
 
+// A journal entry that the screens can show.
+export const isEntry = (e) => !!e && typeof e.id === 'string' && typeof e.hex === 'string' && !!parseHex(e.hex);
+
 // Old entry to new: adds colorway and keeps every other field as it is. Safe to run twice.
 export function migrateEntry(e) {
   if (!e || typeof e !== 'object') return e;
