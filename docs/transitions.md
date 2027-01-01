@@ -17,7 +17,7 @@ Count: 38 (1 dialog, 11 fold, 9 route, 16 sheet, 1 toast).
 | fold:shelf-reach | fold | src/ui/shelf.jsx:92 | 1 | mixable colors (src/ui/shelf.jsx:92) |
 | fold:type-color | fold | src/ui/camera.jsx:438 | 1 | type a color (src/ui/camera.jsx:438) |
 | fold:yarn-more | fold | src/ui/yarn.jsx:363 | 1 | more about this yarn (src/ui/yarn.jsx:363) |
-| fold:yp-fold | fold | src/ui/profile.jsx:108 | 2 | Close the yarn color picker (src/ui/profile.jsx:108)<br>color-row (src/ui/profile.jsx:143) |
+| fold:yp-fold | fold | src/ui/profile.jsx:109 | 2 | Close the yarn color picker (src/ui/profile.jsx:109)<br>color-row (src/ui/profile.jsx:144) |
 | route:add | route | src/ui/shelf.jsx:61 | 1 | ? (src/ui/shelf.jsx:61) |
 | route:camera | route | src/actions/mix.js:90 | 5 | ? (src/actions/mix.js:90)<br>Sample a color (src/ui/colors.jsx:57)<br>? (src/ui/colors.jsx:176)<br>... |
 | route:color | route | src/actions/save.js:171 | 5 | ? (src/actions/save.js:171)<br>color-card (src/ui/colors.jsx:70)<br>Back to (src/ui/colors.jsx:165)<br>... |
@@ -33,7 +33,7 @@ Count: 38 (1 dialog, 11 fold, 9 route, 16 sheet, 1 toast).
 | sheet:bin-style-h | sheet | src/ui/journal.jsx:203 | 1 | bin-style-btn (src/ui/journal.jsx:240) |
 | sheet:ColorNameSheet@colors | sheet | src/ui/colors.jsx:385 | 1 | ? (src/ui/colors.jsx:234) |
 | sheet:ColorNameSheet@naming-sheet | sheet | src/ui/naming-sheet.jsx:7 | 4 | ? (src/actions/colors.js:30)<br>? (src/actions/colors.js:31)<br>? (src/actions/colors.js:33)<br>... |
-| sheet:explain-h | sheet | src/ui/explain-sheet.jsx:15 | 14 | colorway: Add one more color. (src/ui/binmix.jsx:120)<br>colorway:  (src/ui/colorway.jsx:112)<br>yarn:  (src/ui/profile.jsx:167)<br>... |
+| sheet:explain-h | sheet | src/ui/explain-sheet.jsx:15 | 14 | colorway: Add one more color. (src/ui/binmix.jsx:120)<br>colorway:  (src/ui/colorway.jsx:112)<br>yarn:  (src/ui/profile.jsx:168)<br>... |
 | sheet:JarSheet@shelf | sheet | src/ui/shelf.jsx:105 | 1 | jar-row (src/ui/shelf.jsx:76) |
 | sheet:MoveSheet:entry@journal | sheet | src/ui/journal.jsx:259 | 2 | ? (src/ui/journal.jsx:67)<br>card-move (src/ui/journal.jsx:173) |
 | sheet:MoveSheet:move@journal | sheet | src/ui/journal.jsx:275 | 1 | Move to another bin (src/ui/journal.jsx:237) |

@@ -63,7 +63,7 @@ export function useAccount({ data, cur, setToast, setUi, routeRef, readRoute, on
       const nextUp = afterSync(up, acctId, start, diff, compared);
       if (mode === 'shadow' && uploadMode(nextUp) === 'bounded') reportErr('error', { message: `shadow: ${nextUp.n} syncs with 0 differences, bounded upload on` });
       setUi({ ...store.loadUi(), upload: nextUp });
-      if (!synced.current) {
+      if (!synced.current && cur.current.profile.syncOn) {
         synced.current = true;
         if (!cur.current.profile.backupOff) backup.later(); // removals wait for this first sync
       }
@@ -83,6 +83,7 @@ export function useAccount({ data, cur, setToast, setUi, routeRef, readRoute, on
       visible: () => document.visibilityState === 'visible',
     });
   function later() {
+    if (!cur.current.profile.syncOn) synced.current = false; // the next sync starts the backup again
     sched.current.change();
   }
 

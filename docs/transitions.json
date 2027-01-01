@@ -150,15 +150,15 @@
   "id": "fold:yp-fold",
   "kind": "fold",
   "component": "fold",
-  "at": "src/ui/profile.jsx:108",
+  "at": "src/ui/profile.jsx:109",
   "open": "aria-expanded",
   "triggers": [
    {
-    "at": "src/ui/profile.jsx:108",
+    "at": "src/ui/profile.jsx:109",
     "label": "Close the yarn color picker"
    },
    {
-    "at": "src/ui/profile.jsx:143",
+    "at": "src/ui/profile.jsx:144",
     "label": "color-row"
    }
   ]
@@ -200,7 +200,7 @@
     "label": ""
    },
    {
-    "at": "src/ui/profile.jsx:155",
+    "at": "src/ui/profile.jsx:156",
     "label": ""
    }
   ]
@@ -254,7 +254,7 @@
     "label": ""
    },
    {
-    "at": "src/ui/profile.jsx:255",
+    "at": "src/ui/profile.jsx:256",
     "label": "Guide: pictures and words"
    }
   ]
@@ -514,19 +514,19 @@
     "label": "colorway: "
    },
    {
-    "at": "src/ui/profile.jsx:167",
+    "at": "src/ui/profile.jsx:168",
     "label": "yarn: "
    },
    {
-    "at": "src/ui/profile.jsx:168",
+    "at": "src/ui/profile.jsx:169",
     "label": "dos: Rounding"
    },
    {
-    "at": "src/ui/profile.jsx:169",
+    "at": "src/ui/profile.jsx:170",
     "label": "stock: Rounding"
    },
    {
-    "at": "src/ui/profile.jsx:178",
+    "at": "src/ui/profile.jsx:179",
     "label": "rounding: "
    },
    {
@@ -832,39 +832,39 @@
     "label": "You are signed out. New colors stay on this phon"
    },
    {
-    "at": "src/ui/use-account.js:98",
+    "at": "src/ui/use-account.js:99",
     "label": "refused"
    },
    {
-    "at": "src/ui/use-account.js:109",
+    "at": "src/ui/use-account.js:110",
     "label": "Sign-in did not finish. Try again."
    },
    {
-    "at": "src/ui/use-account.js:113",
+    "at": "src/ui/use-account.js:114",
     "label": "Signed in as ${u.name || u.email}. Syncing your "
    },
    {
-    "at": "src/ui/use-account.js:155",
+    "at": "src/ui/use-account.js:156",
     "label": "Signed out. Your shelf and journal stay on this "
    },
    {
-    "at": "src/ui/use-account.js:164",
+    "at": "src/ui/use-account.js:165",
     "label": "Account and synced data deleted. This phone keep"
    },
    {
-    "at": "src/ui/use-account.js:168",
+    "at": "src/ui/use-account.js:169",
     "label": "Could not reach sign-in. Are you online?"
    },
    {
-    "at": "src/ui/use-backup.js:51",
+    "at": "src/ui/use-backup.js:53",
     "label": "Photo backup is on. ${done ? 'Your photos now al"
    },
    {
-    "at": "src/ui/use-backup.js:55",
+    "at": "src/ui/use-backup.js:57",
     "label": "Photo backup is off. The photos that are in it s"
    },
    {
-    "at": "src/ui/use-backup.js:71",
+    "at": "src/ui/use-backup.js:74",
     "label": "The photos in your private backup are deleted."
    }
   ]

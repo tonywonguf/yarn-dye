@@ -1,4 +1,4 @@
-// The photo backup: it runs after a sync and after a new photo. The user can turn it off, and the user can delete the server copies.
+// The photo backup: it runs after a sync and after a new photo, and only while sync is on. The user can turn it off, and the user can delete the server copies.
 import { useRef, useState } from 'preact/hooks';
 import { wipeText } from '../profile.js';
 import { backupApi, media, runBackup, store } from './services.js';
@@ -11,16 +11,18 @@ export function useBackup({ cur, setProfile, setToast, syncNow, canRemove }) {
   const [backup, setBackup] = useState(NONE);
   const backupTimer = useRef(0);
   const runs = useRef(new Set()); // the runs that are on their way
+  // Without sync the server does not have the colors of this phone, and the next phone would remove their photos.
+  const off = () => cur.current.profile.backupOff || !cur.current.profile.syncOn;
   // Photo backup: on by default when signed in, until the user turns it off. Hidden when the server has none.
   async function check() {
     const r = await backupApi.list().catch(() => null);
     setBackup((b) => ({ ...b, available: !!r, bytes: r ? r.bytes || 0 : b.bytes, limit: r ? r.limit || 0 : b.limit }));
-    if (r && !cur.current.profile.backupOff) now();
+    if (r) now();
   }
   async function now() {
-    if (!store.loadAccount() || cur.current.profile.backupOff) return;
+    if (!store.loadAccount() || off()) return;
     setBackup((b) => ({ ...b, busy: true }));
-    const stop = () => !!cur.current.profile.backupOff;
+    const stop = () => !!off();
     // Before a removal: the lists after a new sync, so the photos of the other phone stay.
     const fresh = async () => (cur.current.profile.syncOn && (await syncNow()) && store.loadAccount() ? cur.current : null);
     const run = runBackup(backupApi, media, cur.current.journal, { canRemove: canRemove(), batches: cur.current.batches, stop, fresh }).catch(() => ({ ok: false }));
@@ -64,6 +66,7 @@ export function useBackup({ cur, setProfile, setToast, syncNow, canRemove }) {
   }
   // The server copies go away. The answer: '', or what went wrong.
   async function wipe() {
+    setProfile({ ...cur.current.profile, backupOff: true }); // or a run during or after the delete sends them again
     setBackup((b) => ({ ...b, wiping: true }));
     const ok = await backupApi.wipe([...runs.current]).catch(() => false);
     setBackup((b) => ({ ...b, wiping: false, bytes: ok ? 0 : b.bytes }));
