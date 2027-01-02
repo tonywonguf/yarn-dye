@@ -290,6 +290,37 @@ test.describe('the photo backup stops at each time', () => {
     return { srv, sw };
   }
 
+  // The server has two photos that no color of this phone uses, so a run with backup on removes them.
+  test('off during a run: no later file goes away from the backup', async ({ page, context }) => {
+    await fakeAccount(context);
+    const files = new Set(['photo:x', 'photo:y']);
+    const asked = [];
+    let answer;
+    const wait = new Promise((r) => (answer = r));
+    await context.route('**/api/backup', (r) => r.fulfill({ json: { keys: [...files], bytes: 0, limit: 4e8 } }));
+    await context.route('**/api/backup/**', async (r) => {
+      const key = decodeURIComponent(r.request().url().split('/').pop());
+      if (r.request().method() === 'DELETE') {
+        asked.push(key);
+        await wait;
+        files.delete(key);
+      }
+      return r.fulfill({ json: { ok: true } });
+    });
+    await seed(context, { ...SIGNED_IN, 'yd.v1.profile': { name: 'Ana', backupOff: true } });
+    const synced = page.waitForResponse('**/api/sync**');
+    await page.goto('/#/profile');
+    await synced;
+    const sw = page.getByRole('switch', { name: 'Back up photos' });
+    await sw.click();
+    await expect.poll(() => asked.length).toBe(1);
+    await sw.click();
+    await expect(sw).toHaveAttribute('aria-checked', 'false');
+    answer();
+    await page.waitForTimeout(500);
+    expect([asked, [...files]]).toEqual([['photo:x'], ['photo:y']]);
+  });
+
   test('off during a run: no later file goes up, and the server keeps what it has', async ({ page, context }) => {
     const { srv, sw } = await backing(page, context);
     await expect(sw).toBeEnabled();
