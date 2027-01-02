@@ -47,7 +47,7 @@ export async function runBackup(api, media, entries, opts = {}) {
   const remote = await api.list();
   if (!remote) return { ok: false, reason: 'unavailable' };
   const p = plan(entries, await media.keys(), remote.keys, opts.canRemove === true, opts.batches || []);
-  // stop(): true when the user turned backup off during this run, so no file goes up after the wipe.
+  // stop(): true when the user turned backup off during this run, so no file goes up after the wipe, and none goes away.
   const stopped = () => typeof opts.stop === 'function' && opts.stop() === true;
   let up = 0;
   let down = 0;
@@ -77,7 +77,11 @@ export async function runBackup(api, media, entries, opts = {}) {
     const now = await opts.fresh();
     gone = now ? plan(now.journal, await media.keys(), gone, true, now.batches).remove : [];
   }
-  for (const k of gone) await api.del(k);
+  // Off deletes nothing: the user can turn backup off while the sync or a removal is on its way.
+  for (const k of gone) {
+    if (stopped()) return { ok: false, reason: 'stopped' };
+    await api.del(k);
+  }
   const bytes = (remote.bytes || 0) + sent;
   return { ok: true, up, down, failed, removed: gone.length, bytes, limit: remote.limit || 0 };
 }

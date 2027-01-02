@@ -36,11 +36,11 @@ const { media } = await import('../src/ui/services.js');
 afterAll(() => Object.assign(globalThis, before));
 
 // One phone: the lists, the hook and the messages. The files in `here` are on this phone.
-async function phone({ here = [], journal = [], off = false, syncOn = true } = {}) {
+async function phone({ here = [], journal = [], off = false, syncOn = true, sync = async () => {} } = {}) {
   const cur = { current: { profile: { backupOff: off, syncOn }, journal, batches: [] } };
   const says = [];
   let b;
-  const App = () => ((b = useBackup({ cur, setProfile: (p) => (cur.current.profile = p), setToast: (t) => says.push(t), syncNow: async () => true, canRemove: () => true })), null);
+  const App = () => ((b = useBackup({ cur, setProfile: (p) => (cur.current.profile = p), setToast: (t) => says.push(t), syncNow: async () => (await sync(), true), canRemove: () => true })), null);
   render(h(App), { childNodes: [], firstChild: null, nodeType: 1 });
   for (const k of here) await media.put(k, new Blob([k], { type: 'image/jpeg' }));
   return { cur, says, on: () => !cur.current.profile.backupOff, get backup() { return b; } };
@@ -127,6 +127,26 @@ test('off during a run: the file on its way is the last one', async () => {
   await run;
   expect(srv.log).toEqual(['GET', 'PUT photo:a']);
   expect([p.on(), [...srv.files.keys()], p.says.length]).toEqual([false, ['photo:a'], 1]);
+});
+test('off while the run waits for the sync: nothing goes away from the backup', async () => {
+  srv.files = new Map([['photo:a', '1'], ['photo:old', '2']]);
+  let b;
+  const p = await phone({ here: ['photo:a'], journal: [color('a')], sync: () => b.setOn(false) });
+  b = p.backup;
+  await p.backup.setOn(true);
+  expect([p.on(), [...srv.files.keys()], srv.log]).toEqual([false, ['photo:a', 'photo:old'], ['GET']]);
+});
+test('off during the removals: the one on its way is the last one', async () => {
+  srv.files = new Map([['photo:x', '1'], ['photo:y', '2']]);
+  let land;
+  srv.gate = new Promise((r) => (land = r));
+  const p = await phone();
+  const run = p.backup.setOn(true);
+  while (!srv.log.some((l) => l.startsWith('DELETE'))) await Bun.sleep(1);
+  await p.backup.setOn(false);
+  land();
+  await run;
+  expect([srv.log, [...srv.files.keys()]]).toEqual([['GET', 'DELETE photo:x'], ['photo:y']]);
 });
 test('the question names the pictures that this phone does not have', async () => {
   srv.files = new Map([['photo:a', '1'], ['thumb:a', '2'], ['photo:b', '3']]);
